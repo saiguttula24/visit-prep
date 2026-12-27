@@ -67,7 +67,7 @@ On Vercel, `vercel.json` runs both parts as one project: `/api` goes to the API,
 ## Limits
 
 - Each visitor can prepare five visits a day.
-- One preparation takes 5 to 10 seconds and about 55 of the 10,000 free units a day. All visitors together can use 2,000 (`AI_UNITS_PER_DAY`). After that, the website shows the briefs prepared earlier.
+- One preparation usually takes 5 to 15 seconds and about 55 of the 10,000 free units a day. If the AI model is slow, a second one gets the same question, and the faster answer counts. All visitors together can use 2,000 (`AI_UNITS_PER_DAY`). After that, the website shows the briefs prepared earlier.
 - Approved lines belong to one browser and are deleted after 24 hours.
 
 ## Tests

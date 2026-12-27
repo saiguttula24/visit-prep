@@ -136,6 +136,9 @@ svg circle.pointed { fill: var(--ink); stroke: var(--marker); stroke-width: 3; p
 .steps li.now::before { background: var(--marker); outline: 2px solid var(--ink); animation: pulse 1.1s ease-in-out infinite alternate; }
 @keyframes arrive { from { opacity: 0; transform: translateY(6px); } }
 @keyframes pulse { to { transform: scale(.6); } }
+/* Appears when a preparation takes much longer than usual */
+.late { visibility: hidden; animation: reveal 0s 14s forwards; }
+@keyframes reveal { to { visibility: visible; } }
 .steps.done { margin-top: .75rem; font-size: .9375rem; }
 .steps.done li { padding-bottom: .45rem; }
 

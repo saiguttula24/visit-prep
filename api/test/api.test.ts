@@ -368,7 +368,7 @@ describe('storage', () => {
 describe('the connection to the AI', () => {
   const settings = ['AI_API_URL', 'AI_MODEL', 'CLOUDFLARE_ACCOUNT_ID', 'CLOUDFLARE_API_TOKEN'];
   const saved = Object.fromEntries(settings.map((name) => [name, process.env[name]]));
-  let server: Server, answers: { status: number; body: unknown }[], received: { url?: string; token?: string; body: { model: string; tools: object[] } }[];
+  let server: Server, answers: { status: number; body: unknown; delay?: number }[], received: { url?: string; token?: string; body: { model: string; tools: object[] } }[];
   const messages: ChatMessage[] = [{ role: 'user', content: 'Hello' }];
 
   before(async () => {
@@ -377,8 +377,8 @@ describe('the connection to the AI', () => {
       request.on('data', (part) => (text += part));
       request.on('end', () => {
         received.push({ url: request.url, token: request.headers.authorization, body: JSON.parse(text) });
-        const { status, body } = answers.shift() ?? { status: 500, body: {} };
-        response.writeHead(status, { 'Content-Type': 'application/json' }).end(JSON.stringify(body));
+        const { status, body, delay = 0 } = answers.shift() ?? { status: 500, body: {} };
+        setTimeout(() => response.writeHead(status, { 'Content-Type': 'application/json' }).end(JSON.stringify(body)), delay);
       });
     }).listen(0, '127.0.0.1');
     await listen(server);
@@ -428,6 +428,37 @@ describe('the connection to the AI', () => {
     assert.equal((await askModel(messages, [])).model, '@cf/google/gemma-4-26b-a4b-it');
     await askModel(messages, []);
     assert.deepEqual(received.map(({ body: { model } }) => model), ['@cf/zai-org/glm-4.7-flash', '@cf/google/gemma-4-26b-a4b-it', '@cf/google/gemma-4-26b-a4b-it']);
+  });
+
+  describe('when the first model is slow', () => {
+    const [first, second] = ['@cf/zai-org/glm-4.7-flash', '@cf/google/gemma-4-26b-a4b-it'];
+    const say = (content: string, delay = 0) => ({ status: 200, delay, body: { choices: [{ message: { content } }], usage: { prompt_tokens: 1000, completion_tokens: 100 } } });
+
+    test('the second one gets the same question, and the faster answer counts', async () => {
+      answers = [say('late', 400), say('quick'), say('back again')];
+      const askModel = createModel(undefined, 50), start = Date.now();
+      const reply = await askModel(messages, []);
+      assert.deepEqual([reply.content, reply.model], ['quick', second]);
+      assert.ok(Date.now() - start < 350, 'nobody waits for the slow one');
+      assert.equal(reply.units, (1000 * 9091 + 100 * 27273) / 1e6 + (1000 * 5500) / 1e6, 'what the slow one has read counts as well');
+      assert.equal((await askModel(messages, [])).model, first, 'being slow once is no reason to leave it out');
+      assert.deepEqual(received.map(({ body: { model } }) => model), [first, second, first]);
+    });
+
+    test('it can still be the faster one', async () => {
+      answers = [say('a bit late', 120), say('too late', 600)];
+      const reply = await createModel(undefined, 50)(messages, []);
+      assert.deepEqual([reply.content, reply.model], ['a bit late', first]);
+      assert.equal(reply.units, (1000 * 5500 + 100 * 36400) / 1e6 + (1000 * 9091) / 1e6);
+    });
+
+    test('one failure is no problem, two are', async () => {
+      const gone = { status: 410, body: {}, delay: 100 }, usedUp = { status: 429, body: { errors: [{ code: 3036 }] }, delay: 100 };
+      answers = [gone, say('saved', 150)];
+      assert.equal((await createModel(undefined, 50)(messages, [])).content, 'saved');
+      answers = [usedUp, usedUp];
+      await assert.rejects(createModel(undefined, 50)(messages, []), FreeUsageUsedUp);
+    });
   });
 
   test('tries an overloaded model twice', async () => {

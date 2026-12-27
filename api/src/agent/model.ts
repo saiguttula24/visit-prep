@@ -36,7 +36,7 @@ export class FreeUsageUsedUp extends Error {}
 /** The model was retired, does not answer, or is still overloaded after a second try. */
 class ModelUnavailable extends Error {}
 
-// The first one answers. The second one steps in when the first is overloaded or gone: Cloudflare retires models from time to time.
+// The first one answers. The second one steps in when the first is slow, overloaded or gone: Cloudflare retires models from time to time.
 const MODELS = ['@cf/zai-org/glm-4.7-flash', '@cf/google/gemma-4-26b-a4b-it'];
 /** This model would think for up to a minute before it answers. The code checks its work anyway, so visitors do not have to wait for that. */
 const OPTIONS: Record<string, object> = { '@cf/zai-org/glm-4.7-flash': { chat_template_kwargs: { enable_thinking: false } } };
@@ -50,10 +50,17 @@ const UNITS: Record<string, [input: number, output: number]> = {
 // A model that is not in the list counts as an expensive one, so the daily limit still holds.
 const UNKNOWN_UNITS: [input: number, output: number] = [40000, 120000];
 
+function countUnits(model: string, inputTokens: number, outputTokens: number): number {
+  const [input, output] = UNITS[model] ?? UNKNOWN_UNITS;
+  return (inputTokens * input + outputTokens * output) / 1e6;
+}
+
 const USED_UP = /\b3036\b/;
 // A brief has about 700. More than enough, because an answer that is cut off in the middle would be useless.
 const MAX_TOKENS = 3000;
 const TIMEOUT = 45 * 1000;
+/** Usually an answer takes one to four seconds. */
+const PATIENCE = 8 * 1000;
 const RETRY_AFTER = 1500;
 
 function getApiUrl(): string | undefined {
@@ -73,20 +80,52 @@ export function getModels(): string[] {
 
 const wait = (time: number) => new Promise((resolve) => setTimeout(resolve, time));
 
-/** For one preparation: once the second model had to step in, it stays until the end. */
-export function createModel(models = getModels()): AskModel {
-  let current = 0;
+/** Whether an answer needs longer than this. A failure is no answer, but it is not late either. */
+const isLate = (answer: Promise<unknown>, patience: number) => new Promise<boolean>((resolve) => {
+  const timer = setTimeout(() => resolve(true), patience);
+  const settle = () => {
+    clearTimeout(timer);
+    resolve(false);
+  };
+  answer.then(settle, settle);
+});
+
+/**
+ * Asks the first model. If it fails or takes long, the next one gets the same question, and the faster answer counts.
+ * A model that is gone or overloaded is not asked again during this preparation.
+ */
+export function createModel(models = getModels(), patience = PATIENCE): AskModel {
+  const unavailable = new Set<string>();
+
   return async (messages, tools, signal) => {
-    for (;;) {
-      const model = models[current];
+    const finished = new AbortController();
+    const stop = signal ? AbortSignal.any([signal, finished.signal]) : finished.signal;
+
+    const ask = async ([model, ...others]: string[]): Promise<ModelReply> => {
       if (!model) throw new Error('There is no model to ask');
-      try {
-        return await askOne(model, messages, tools, signal);
-      } catch (error) {
-        if (!(error instanceof ModelUnavailable) || current === models.length - 1) throw error;
-        console.error(`${error.message}. The next model takes over.`);
-        current++;
+      const answer = askOne(model, messages, tools, stop);
+      if (others.length > 0 && (await isLate(answer, patience))) {
+        console.error(`The AI model ${model} takes long. The next model gets the same question.`);
+        const reply = await Promise.any([answer, ask(others)]).catch(({ errors }: AggregateError) => {
+          throw errors.find((error) => error instanceof FreeUsageUsedUp) ?? errors[0];
+        });
+        // The slower one has read the question as well, and Cloudflare counts that
+        const [slower = model] = [model, ...others].filter((name) => name !== reply.model);
+        return { ...reply, units: reply.units + countUnits(slower, reply.inputTokens, 0) };
       }
+      return answer.catch((error: unknown) => {
+        if (!(error instanceof ModelUnavailable) || others.length === 0) throw error;
+        console.error(`${error.message}. The next model takes over.`);
+        unavailable.add(model);
+        return ask(others);
+      });
+    };
+
+    try {
+      const usable = models.filter((model) => !unavailable.has(model));
+      return await ask(usable.length > 0 ? usable : models);
+    } finally {
+      finished.abort();
     }
   };
 }
@@ -135,7 +174,6 @@ function readReply(text: string, model: string): ModelReply {
   const { choices, usage } = JSON.parse(text) as Completion;
   const message = choices?.[0]?.message;
   const inputTokens = usage?.prompt_tokens ?? 0;
-  const [inputUnits, outputUnits] = UNITS[model] ?? UNKNOWN_UNITS;
   return {
     content: message?.content ?? '',
     toolCalls: (message?.tool_calls ?? []).flatMap(({ id, function: called }, position) => (called?.name ? [{
@@ -146,6 +184,6 @@ function readReply(text: string, model: string): ModelReply {
     }] : [])),
     model,
     inputTokens,
-    units: (inputTokens * inputUnits + (usage?.completion_tokens ?? 0) * outputUnits) / 1e6,
+    units: countUnits(model, inputTokens, usage?.completion_tokens ?? 0),
   };
 }

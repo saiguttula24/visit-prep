@@ -24,6 +24,7 @@
           @for (step of visit.steps; track $index) { <li [class.now]="$last">{{ step }}</li> }
           @if (visit.steps.length === 0) { <li class="now">Opening the record</li> }
         </ol>
+        <p class="hint late">The free AI model is busy right now, so this can take up to a minute.</p>
       </div>
     }
 
