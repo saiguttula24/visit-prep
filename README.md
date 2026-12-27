@@ -1,8 +1,12 @@
 # VisitPrep
 
+**[Try it: visit-prep-mu.vercel.app](https://visit-prep-mu.vercel.app)**
+
 An AI agent that prepares a doctor's visit. It reads the patient's record, including phone notes and letters, and writes a brief. Every statement links to its source, and nothing is saved until a person approves it.
 
 All patients are made up. VisitPrep is a demo, not a medical product. Never enter details of a real patient.
+
+![The brief on the right says that ibuprofen does not go together with the blood thinner apixaban. A line leads to the sentence in a letter that mentions the ibuprofen.](web/public/preview.jpg)
 
 - `web/`: website (Angular)
 - `api/`: agent, medical rules and API (Express, TypeScript, MongoDB)
@@ -55,6 +59,10 @@ To let the agent prepare visits, it needs an AI model. It runs on the free daily
 1. In the Cloudflare dashboard open **Workers AI** and choose **Use REST API**.
 2. Choose **Create a Workers AI API Token** and copy the token. Copy the **Account ID** from the same page.
 3. Copy `api/.env.example` to `api/.env` and add both.
+
+## Put it online
+
+On Vercel, `vercel.json` runs both parts as one project: `/api` goes to the API, everything else to the website. The project needs `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN` and `MONGODB_URI` as environment variables. Pushing to `main` deploys it.
 
 ## Limits
 
