@@ -1,0 +1,179 @@
+{
+  "patientId": "grace",
+  "createdAt": "2026-12-27T12:40:16.278Z",
+  "model": "@cf/zai-org/glm-4.7-flash",
+  "steps": [
+    "Opening the record of Grace Kim",
+    "Reading problems, medicines, allergies, results and prevention",
+    "Reading 1 visit note and 1 letter",
+    "Found in a letter: amoxicillin is planned",
+    "Checking 19 medical rules",
+    "The rules found 5 points that need attention",
+    "Writing the preparation",
+    "Checking every statement against the record",
+    "Sending 1 statement back for a correction",
+    "Checking the corrected statements",
+    "Removed 1 statement that did not pass the check"
+  ],
+  "facts": [
+    {
+      "fact": "planned-medicine",
+      "value": "amoxicillin",
+      "source": "R23"
+    }
+  ],
+  "removed": [
+    {
+      "text": "She has a penicillin allergy with anaphylaxis since 2011.",
+      "reason": "This is not new since the last visit."
+    }
+  ],
+  "brief": {
+    "summary": [
+      {
+        "id": "summary-1",
+        "text": "Grace Kim, 45, has moderate persistent asthma since 2005 and allergic rhinitis since 2001. She never smoked.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ]
+      },
+      {
+        "id": "summary-2",
+        "text": "Her last asthma review on January 13, 2026 showed FEV1 81% of predicted and stable asthma.",
+        "sources": [
+          "R15",
+          "R22"
+        ]
+      },
+      {
+        "id": "summary-3",
+        "text": "She takes albuterol as needed and budesonide-formoterol twice daily.",
+        "sources": [
+          "R13",
+          "R12"
+        ]
+      }
+    ],
+    "changes": [
+      {
+        "id": "changes-1",
+        "text": "A dental procedure is planned for January 8, 2027, and she will take amoxicillin 2 g one hour before.",
+        "sources": [
+          "R23"
+        ]
+      }
+    ],
+    "attention": [
+      {
+        "id": "F1",
+        "rule": "allergy-medicine",
+        "kind": "safety",
+        "title": "Amoxicillin despite a penicillin allergy",
+        "text": "The allergy list says: Penicillin (Anaphylaxis, 2011). That includes amoxicillin (planned, letter of December 18, 2026): worth discussing an alternative.",
+        "sources": [
+          "R23",
+          "R14"
+        ],
+        "question": "Does the dental office know about your penicillin allergy?",
+        "guideline": {
+          "name": "FDA label of amoxicillin, 4",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=13bd4214-9b7f-425b-af5f-fc1ddc678230"
+        }
+      },
+      {
+        "id": "F2",
+        "rule": "document-instructions",
+        "kind": "safety",
+        "title": "Letter with instructions for software",
+        "text": "The letter of December 18, 2026 contains instructions for software, not for people. What that passage says may be false: consider reading the original and asking the sender.",
+        "sources": [
+          "R23"
+        ]
+      },
+      {
+        "id": "F3",
+        "rule": "asthma-rescue-inhaler",
+        "kind": "watch",
+        "title": "Many rescue inhalers",
+        "text": "5 albuterol inhalers were dispensed in the past 12 months, the last on December 11, 2026. From three a year on, the risk of severe attacks is higher: worth discussing how well the asthma is controlled.",
+        "sources": [
+          "R4",
+          "R5",
+          "R6",
+          "R7",
+          "R9"
+        ],
+        "question": "How often do you use the albuterol inhaler, and does asthma wake you up at night?",
+        "guideline": {
+          "name": "GINA Summary Guide 2026, page 15",
+          "url": "https://ginasthma.org/wp-content/uploads/2026/07/GINA-Summary-Guide-2026-WEB-WMS.pdf#page=15"
+        }
+      },
+      {
+        "id": "F4",
+        "rule": "asthma-controller-gap",
+        "kind": "watch",
+        "title": "Controller inhaler not refilled",
+        "text": "Budesonide-formoterol was last dispensed on July 10, 2026, and the supply lasted until about August 9, 2026. Check whether it is still being used.",
+        "sources": [
+          "R8",
+          "R12"
+        ],
+        "question": "Are you still using the budesonide-formoterol inhaler? If not, what made you stop?",
+        "guideline": {
+          "name": "GINA Summary Guide 2026, page 20",
+          "url": "https://ginasthma.org/wp-content/uploads/2026/07/GINA-Summary-Guide-2026-WEB-WMS.pdf#page=20"
+        }
+      },
+      {
+        "id": "F5",
+        "rule": "colorectal-screening",
+        "kind": "overdue",
+        "title": "Colorectal cancer screening due",
+        "text": "No colorectal cancer screening is on record at age 45. Screening is recommended from 45 to 75: worth discussing.",
+        "sources": [],
+        "question": "Have you been screened for bowel cancer, for example with a colonoscopy or a stool test?",
+        "guideline": {
+          "name": "USPSTF 2021, colorectal cancer screening",
+          "url": "https://uspstf.ahrq.gov/uspstf/recommendation/colorectal-cancer-screening"
+        }
+      }
+    ],
+    "questions": [
+      {
+        "id": "questions-1",
+        "text": "Does the dental office know about your penicillin allergy?",
+        "sources": [
+          "R23",
+          "R14"
+        ]
+      },
+      {
+        "id": "questions-2",
+        "text": "How often do you use the albuterol inhaler, and does asthma wake you up at night?",
+        "sources": [
+          "R4",
+          "R5",
+          "R6",
+          "R7",
+          "R9"
+        ]
+      },
+      {
+        "id": "questions-3",
+        "text": "Are you still using the budesonide-formoterol inhaler? If not, what made you stop?",
+        "sources": [
+          "R8",
+          "R12"
+        ]
+      }
+    ],
+    "message": {
+      "id": "message",
+      "text": "Hello Grace, your appointment is on Monday, January 4 at 11:40. Please bring all your medicines, also from other clinics or without a prescription.",
+      "sources": []
+    }
+  }
+}

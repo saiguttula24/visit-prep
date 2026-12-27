@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.angular/
+.env
+.env.*
+!.env.example
+.vercel
+*.log
+# Results of the last graded runs
+api/evals/results/

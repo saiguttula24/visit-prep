@@ -1,0 +1,91 @@
+@let visit = store.visit();
+<section #sheet class="sheet brief" aria-label="Visit brief" [attr.aria-busy]="visit.state === 'working'" tabindex="0">
+  @switch (visit.state) {
+    @case ('idle') {
+      <div class="start">
+        <h2>Not prepared yet</h2>
+        <p>The agent reads {{ store.firstName() }}'s record, checks it against {{ store.rules().length }} medical rules and writes a brief. Every line links to its source, and you approve what goes into the chart.</p>
+        @if (store.canPrepare()) {
+          <button type="button" class="main" (click)="store.prepare()">Prepare this visit</button>
+        }
+        @if (visit.recording; as recording) {
+          <button type="button" [class]="store.canPrepare() ? 'quiet' : 'main'" (click)="store.openRecording()">Open the brief from {{ formatDate(recording.createdAt) }}</button>
+        }
+        @if (!store.canPrepare()) {
+          <p class="hint">{{ store.status().available ? 'You have used all your preparations for today.' : 'The agent has done all it can for today. It is back tomorrow.' }}</p>
+        }
+      </div>
+    }
+
+    @case ('working') {
+      <div class="start">
+        <h2>Preparing the visit</h2>
+        <ol class="steps" aria-live="polite">
+          @for (step of visit.steps; track $index) { <li [class.now]="$last">{{ step }}</li> }
+          @if (visit.steps.length === 0) { <li class="now">Opening the record</li> }
+        </ol>
+      </div>
+    }
+
+    @case ('stopped') {
+      <div class="start">
+        <h2>That did not work</h2>
+        <p>{{ visit.problem }}</p>
+        @if (visit.recording; as recording) { <button type="button" class="main" (click)="store.openRecording()">Open the brief from {{ formatDate(recording.createdAt) }}</button> }
+        <button type="button" class="quiet" (click)="store.startOver()">Back</button>
+      </div>
+    }
+
+    @case ('ready') {
+      @if (visit.isRecorded) {
+        <p class="recorded">
+          The agent prepared this on {{ formatDate(visit.preparation!.createdAt) }}. It is kept as an example.
+          @if (store.canPrepare()) { <button type="button" class="small" (click)="store.prepare()">Prepare it live</button> }
+        </p>
+      }
+      @for (group of groups(); track group.id) {
+        @if (group.id === 'attention' && group.lines.length === 0) {
+          <section class="part"><h2>Needs attention</h2><p class="nothing">Nothing. All {{ store.rules().length }} rules were checked.</p></section>
+        } @else if (group.lines.length > 0) {
+          <section class="part part-{{ group.id }}">
+            <h2>{{ group.title }}</h2>
+            @if (group.id === 'message') { <p class="hint">A draft. This demo does not send anything.</p> }
+            @for (line of group.lines; track line.key) { <app-line-row [line]="line" /> }
+          </section>
+        }
+      }
+
+      <section class="part behind">
+        <details>
+          <summary>What the agent did</summary>
+          <ol class="steps done">@for (step of visit.steps; track $index) { <li>{{ step }}</li> }</ol>
+        </details>
+        @if (visit.preparation!.removed.length > 0) {
+          <details>
+            <summary>What the check left out ({{ visit.preparation!.removed.length }})</summary>
+            <ul class="left-out">@for (item of visit.preparation!.removed; track $index) { <li><q>{{ item.text }}</q> {{ explainIds(item.reason, store.entries()) }}</li> }</ul>
+          </details>
+        }
+        @if (!visit.isRecorded) { <button type="button" class="small" (click)="store.startOver()">Start over</button> }
+      </section>
+    }
+  }
+</section>
+
+@if (visit.state === 'ready') {
+  @let progress = store.progress();
+  <footer class="decide">
+    @if (visit.saved; as saved) {
+      <p><strong>{{ saved.lines.length }} {{ saved.lines.length === 1 ? 'line is' : 'lines are' }} in {{ store.firstName() }}'s chart.</strong> This demo keeps them for 24 hours, only for you.</p>
+      <button type="button" class="quiet" (click)="store.removeNotes()">Undo</button>
+    } @else {
+      <p [class.problem]="visit.problem">
+        @if (visit.problem) { {{ visit.problem }} }
+        @else if (progress.openSafety > 0) { Decide on the {{ progress.openSafety === 1 ? 'safety line' : progress.openSafety + ' safety lines' }} first. }
+        @else { {{ progress.approved }} of {{ progress.total }} approved }
+      </p>
+      @if (progress.open > 0) { <button type="button" class="quiet" [disabled]="progress.openSafety > 0" (click)="store.approveRest()">Approve the rest</button> }
+      <button type="button" class="main" [disabled]="progress.approved === 0 || visit.isSaving" (click)="store.save()">Save {{ progress.approved || '' }} to chart</button>
+    }
+  </footer>
+}

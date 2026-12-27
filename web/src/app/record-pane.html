@@ -1,0 +1,83 @@
+<section #sheet class="sheet record" aria-label="Patient record" tabindex="0">
+  @if (store.patient(); as patient) {
+    <header class="who">
+      <h1>{{ patient.name }}</h1>
+      <p>{{ patient.age }} years, {{ patient.sex }}, born {{ formatDate(patient.birthDate) }}</p>
+    </header>
+  }
+
+  @for (section of sections(); track section.id) {
+    <section class="part part-{{ section.id }}">
+      <h2>{{ section.title }}</h2>
+
+      @switch (section.id) {
+        @case ('results') {
+          @for (test of tests(); track test.title) {
+            <div class="test">
+              <div class="test-head">
+                <h3>{{ test.title }}</h3>
+                @if (test.range) { <p class="range">{{ test.entries[0].code === 'hba1c' ? 'Goal' : 'Normal' }} {{ test.range }}</p> }
+                @if (test.entries.length > 1) { <app-trend [entries]="test.entries" [marked]="marked()" /> }
+              </div>
+              @for (entry of test.entries; track entry.id) {
+                <p class="value" [attr.data-entry]="entry.id" [class.earlier]="!$first">
+                  <time>{{ formatDate(entry.date) }}</time>
+                  <span>
+                    <span class="ink" [class.marked]="isMarked(entry.id)">{{ entry.text }}</span>
+                    @if (entry.flag) { <span class="flag">{{ entry.flag }}</span> }
+                  </span>
+                </p>
+              }
+            </div>
+          }
+        }
+
+        @case ('visits') {
+          @for (note of store.visit().notes; track note.id) {
+            <article class="note approved-note" [attr.data-entry]="note.id">
+              <p class="note-head"><time>Today</time> <strong>Visit brief, approved by you</strong> <button type="button" class="small" (click)="store.removeNotes()">Remove</button></p>
+              @for (group of groupLines(note); track group.title) {
+                <h3>{{ group.title }}</h3>
+                <ul>
+                  @for (line of group.lines; track $index) { <li>{{ line.text }}</li> }
+                </ul>
+              }
+            </article>
+          }
+          @for (entry of section.entries; track entry.id) {
+            @let parts = split(entry);
+            <article class="note" [attr.data-entry]="entry.id">
+              <p class="note-head"><time>{{ formatDate(entry.date) }}</time> <strong class="ink" [class.marked]="isMarked(entry.id) && !parts[1]">{{ entry.title }}</strong></p>
+              <p>{{ parts[0] }}<span class="ink" [class.marked]="parts[1]">{{ parts[1] }}</span>{{ parts[2] }}</p>
+            </article>
+          }
+        }
+
+        @case ('documents') {
+          @for (entry of section.entries; track entry.id) {
+            @let parts = split(entry);
+            <article class="note letter" [attr.data-entry]="entry.id">
+              <p class="note-head"><time>{{ formatDate(entry.date) }}</time> <strong class="ink" [class.marked]="isMarked(entry.id) && !parts[1]">{{ entry.title }}</strong></p>
+              <p class="letter-text">{{ parts[0] }}<span class="ink" [class.marked]="parts[1]">{{ parts[1] }}</span>{{ parts[2] }}</p>
+            </article>
+          }
+        }
+
+        @default {
+          @for (entry of section.entries; track entry.id) {
+            <p class="row" [attr.data-entry]="entry.id" [class.past]="entry.status === 'resolved' || entry.status === 'stopped'" [class.allergy]="section.id === 'allergies' && entry.code !== 'no-known-allergies'">
+              <time>{{ when(entry) }}</time>
+              <span><span class="ink" [class.marked]="isMarked(entry.id)">{{ keepUnits(entry.title) }}</span>@if (entry.text) { <span class="more">{{ keepUnits(entry.text) }}</span> }</span>
+            </p>
+          }
+          @if (section.id === 'medicines' && refills().length > 0) {
+            <h3 class="sub">Refills</h3>
+            @for (entry of refills(); track entry.id) {
+              <p class="row" [attr.data-entry]="entry.id"><time>{{ formatDate(entry.date) }}</time><span><span class="ink" [class.marked]="isMarked(entry.id)">{{ entry.title }}</span> <span class="more">{{ entry.text }}</span></span></p>
+            }
+          }
+        }
+      }
+    </section>
+  }
+</section>

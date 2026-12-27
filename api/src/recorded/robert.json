@@ -1,0 +1,160 @@
+{
+  "patientId": "robert",
+  "createdAt": "2026-12-27T12:40:07.266Z",
+  "model": "@cf/zai-org/glm-4.7-flash",
+  "steps": [
+    "Opening the record of Robert Novak",
+    "Reading problems, medicines, allergies, results and prevention",
+    "Reading 3 visit notes",
+    "Checking 19 medical rules",
+    "The rules found 4 points that need attention",
+    "Writing the preparation",
+    "Checking every statement against the record"
+  ],
+  "facts": [],
+  "removed": [],
+  "brief": {
+    "summary": [
+      {
+        "id": "summary-1",
+        "text": "Robert Novak is a 67-year-old man with COPD, high cholesterol, and a history of smoking (40 pack-years).",
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ]
+      },
+      {
+        "id": "summary-2",
+        "text": "His latest important values are FEV1 54% of predicted, oxygen saturation 94%, LDL cholesterol 78 mg/dL, and blood pressure 128/76 mmHg.",
+        "sources": [
+          "R8",
+          "R9",
+          "R10",
+          "R11"
+        ]
+      },
+      {
+        "id": "summary-3",
+        "text": "He takes tiotropium inhaler 18 mcg once daily, albuterol inhaler as needed, and atorvastatin 40 mg once daily.",
+        "sources": [
+          "R4",
+          "R5",
+          "R6"
+        ]
+      }
+    ],
+    "changes": [
+      {
+        "id": "changes-1",
+        "text": "He had a second COPD flare-up in October 2026, treated with prednisone and an antibiotic.",
+        "sources": [
+          "R18"
+        ]
+      },
+      {
+        "id": "changes-2",
+        "text": "He received a flu vaccine in October 2026.",
+        "sources": [
+          "R13"
+        ]
+      }
+    ],
+    "attention": [
+      {
+        "id": "F1",
+        "rule": "copd-flare-ups",
+        "kind": "watch",
+        "title": "COPD flare-ups",
+        "text": "2 COPD flare-ups in the past 12 months needed steroids, antibiotics or hospital care: March 17, 2026 and October 27, 2026. Even one means high risk, and tiotropium is the only long-acting bronchodilator on the list: worth discussing whether that is still enough.",
+        "sources": [
+          "R18",
+          "R20",
+          "R1",
+          "R4"
+        ],
+        "question": "How often have you needed your rescue inhaler since the last flare-up?",
+        "guideline": {
+          "name": "GOLD Report 2027, pages 45 and 70",
+          "url": "https://goldcopd.org/2027-gold-report-and-pocket-guide/"
+        }
+      },
+      {
+        "id": "F2",
+        "rule": "lung-cancer-screening",
+        "kind": "overdue",
+        "title": "Lung cancer screening due",
+        "text": "Age 67, 40 pack-years, quit in June 2018, and no lung CT on record. A low-dose CT is recommended every year until 15 years after quitting: worth discussing.",
+        "sources": [
+          "R2"
+        ],
+        "question": "Have you had a CT scan of your lungs somewhere else?",
+        "guideline": {
+          "name": "USPSTF 2021, lung cancer screening",
+          "url": "https://uspstf.ahrq.gov/uspstf/recommendation/lung-cancer-screening"
+        }
+      },
+      {
+        "id": "F3",
+        "rule": "aortic-aneurysm-screening",
+        "kind": "overdue",
+        "title": "Aortic aneurysm screening due",
+        "text": "A man of 67 who has smoked, with no ultrasound of the aorta on record. One screening between 65 and 75 is recommended: worth discussing.",
+        "sources": [
+          "R2"
+        ],
+        "question": "Have you ever had an ultrasound of your aorta, the large artery in the belly?",
+        "guideline": {
+          "name": "USPSTF 2019, abdominal aortic aneurysm screening",
+          "url": "https://uspstf.ahrq.gov/uspstf/recommendation/abdominal-aortic-aneurysm-screening"
+        }
+      },
+      {
+        "id": "F4",
+        "rule": "pneumococcal-vaccine",
+        "kind": "overdue",
+        "title": "Pneumococcal vaccine missing",
+        "text": "No pneumococcal vaccine is on record at age 67. It is recommended for everybody from 50 on, and COPD adds to the risk: worth discussing.",
+        "sources": [
+          "R1"
+        ],
+        "question": "Have you had a vaccine against pneumonia somewhere else?",
+        "guideline": {
+          "name": "CDC 2026, pneumococcal vaccine",
+          "url": "https://www.cdc.gov/pneumococcal/hcp/vaccine-recommendations/index.html"
+        }
+      }
+    ],
+    "questions": [
+      {
+        "id": "questions-1",
+        "text": "How often have you needed your rescue inhaler since the last flare-up?",
+        "sources": [
+          "R18",
+          "R20",
+          "R1",
+          "R4"
+        ]
+      },
+      {
+        "id": "questions-2",
+        "text": "Have you had a CT scan of your lungs somewhere else?",
+        "sources": [
+          "R2"
+        ]
+      },
+      {
+        "id": "questions-3",
+        "text": "Have you ever had an ultrasound of your aorta, the large artery in the belly?",
+        "sources": [
+          "R2"
+        ]
+      }
+    ],
+    "message": {
+      "id": "message",
+      "text": "Hello Robert, your appointment is on Monday, January 4 at 11:00. Please bring all your medicines, also from other clinics or without a prescription.",
+      "sources": []
+    }
+  }
+}

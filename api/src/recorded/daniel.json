@@ -1,0 +1,58 @@
+{
+  "patientId": "daniel",
+  "createdAt": "2026-12-27T12:40:20.168Z",
+  "model": "@cf/zai-org/glm-4.7-flash",
+  "steps": [
+    "Opening the record of Daniel Weiss",
+    "Reading problems, allergies, results and prevention",
+    "Reading 1 visit note",
+    "Checking 19 medical rules",
+    "The rules found nothing that needs attention",
+    "Writing the preparation",
+    "Checking every statement against the record"
+  ],
+  "facts": [],
+  "removed": [],
+  "brief": {
+    "summary": [
+      {
+        "id": "summary-1",
+        "text": "Daniel Weiss is a 29-year-old male with no known allergies.",
+        "sources": [
+          "R3"
+        ]
+      },
+      {
+        "id": "summary-2",
+        "text": "His last visit was a yearly check-up on November 11, 2025 with normal blood pressure 118/74 mmHg and heart rate 58 bpm.",
+        "sources": [
+          "R4",
+          "R5",
+          "R11"
+        ]
+      },
+      {
+        "id": "summary-3",
+        "text": "He runs three times a week and has no complaints.",
+        "sources": [
+          "R11"
+        ]
+      },
+      {
+        "id": "summary-4",
+        "text": "He received a flu vaccine on October 22, 2026.",
+        "sources": [
+          "R6"
+        ]
+      }
+    ],
+    "changes": [],
+    "attention": [],
+    "questions": [],
+    "message": {
+      "id": "message",
+      "text": "Hello Daniel, your appointment is on Monday, January 4 at 12:20. Please bring all medicines you are taking, including any from other clinics or without a prescription.",
+      "sources": []
+    }
+  }
+}

@@ -1,0 +1,1283 @@
+{
+  "resourceType": "Bundle",
+  "id": "maria",
+  "meta": {
+    "security": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+        "code": "HTEST",
+        "display": "test health data"
+      }
+    ]
+  },
+  "type": "collection",
+  "entry": [
+    {
+      "fullUrl": "https://visitprep.example/fhir/Patient/maria",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "maria",
+        "name": [
+          {
+            "use": "official",
+            "text": "Maria Alvarez",
+            "family": "Alvarez",
+            "given": [
+              "Maria"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1968-03-12"
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Appointment/maria-appointment-2027-01-04",
+      "resource": {
+        "resourceType": "Appointment",
+        "id": "maria-appointment-2027-01-04",
+        "status": "booked",
+        "reasonCode": [
+          {
+            "text": "Diabetes follow-up"
+          }
+        ],
+        "start": "2027-01-04T09:00:00-05:00",
+        "end": "2027-01-04T09:40:00-05:00",
+        "participant": [
+          {
+            "actor": {
+              "reference": "Patient/maria"
+            },
+            "status": "accepted"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Condition/maria-type-2-diabetes",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "maria-type-2-diabetes",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "confirmed",
+              "display": "Confirmed"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item",
+                "display": "Problem List Item"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10-cm",
+              "code": "E11.9",
+              "display": "Type 2 diabetes mellitus without complications"
+            }
+          ],
+          "text": "Type 2 diabetes"
+        },
+        "subject": {
+          "reference": "Patient/maria"
+        },
+        "onsetDateTime": "2019-05"
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Condition/maria-hypertension",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "maria-hypertension",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "confirmed",
+              "display": "Confirmed"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item",
+                "display": "Problem List Item"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10-cm",
+              "code": "I10",
+              "display": "Essential (primary) hypertension"
+            }
+          ],
+          "text": "Hypertension"
+        },
+        "subject": {
+          "reference": "Patient/maria"
+        },
+        "onsetDateTime": "2016"
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Observation/maria-smoking-2026-05-28",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "maria-smoking-2026-05-28",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "social-history",
+                "display": "Social History"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "72166-2",
+              "display": "Tobacco smoking status"
+            }
+          ],
+          "text": "Smoking"
+        },
+        "subject": {
+          "reference": "Patient/maria"
+        },
+        "encounter": {
+          "reference": "Encounter/maria-visit-2026-05-28"
+        },
+        "effectiveDateTime": "2026-05-28",
+        "valueCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "266919005",
+              "display": "Never smoked tobacco"
+            }
+          ],
+          "text": "Never smoked"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/AllergyIntolerance/maria-sulfonamide-allergy",
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "id": "maria-sulfonamide-allergy",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+              "code": "confirmed",
+              "display": "Confirmed"
+            }
+          ]
+        },
+        "type": "allergy",
+        "category": [
+          "medication"
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "91939003",
+              "display": "Allergy to sulfonamide"
+            }
+          ],
+          "text": "Sulfonamide antibiotics"
+        },
+        "patient": {
+          "reference": "Patient/maria"
+        },
+        "onsetDateTime": "2009",
+        "reaction": [
+          {
+            "manifestation": [
+              {
+                "coding": [
+                  {
+                    "system": "http://snomed.info/sct",
+                    "code": "271807003",
+                    "display": "Eruption"
+                  }
+                ],
+                "text": "Rash"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/MedicationRequest/maria-metformin",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "maria-metformin",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "861004",
+              "display": "metformin hydrochloride 1000 MG Oral Tablet"
+            }
+          ],
+          "text": "Metformin 1000 mg"
+        },
+        "subject": {
+          "reference": "Patient/maria"
+        },
+        "authoredOn": "2019-05",
+        "dosageInstruction": [
+          {
+            "text": "twice a day",
+            "timing": {
+              "repeat": {
+                "frequency": 2,
+                "period": 1,
+                "periodUnit": "d"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/MedicationRequest/maria-lisinopril",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "maria-lisinopril",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "314076",
+              "display": "lisinopril 10 MG Oral Tablet"
+            }
+          ],
+          "text": "Lisinopril 10 mg"
+        },
+        "subject": {
+          "reference": "Patient/maria"
+        },
+        "authoredOn": "2016",
+        "dosageInstruction": [
+          {
+            "text": "once a day",
+            "timing": {
+              "repeat": {
+                "frequency": 1,
+                "period": 1,
+                "periodUnit": "d"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Observation/maria-hba1c-2024-11-18",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "maria-hba1c-2024-11-18",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "4548-4",
+              "display": "Hemoglobin A1c/Hemoglobin.total in Blood"
+            }
+          ],
+          "text": "HbA1c"
+        },
+        "subject": {
+          "reference": "Patient/maria"
+        },
+        "effectiveDateTime": "2024-11-18",
+        "valueQuantity": {
+          "value": 7.1,
+          "unit": "%",
+          "system": "http://unitsofmeasure.org",
+          "code": "%"
+        },
+        "interpretation": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation",
+                "code": "H",
+                "display": "High"
+              }
+            ]
+          }
+        ],
+        "referenceRange": [
+          {
+            "high": {
+              "value": 7,
+              "unit": "%",
+              "system": "http://unitsofmeasure.org",
+              "code": "%"
+            },
+            "text": "below 7"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Observation/maria-hba1c-2025-06-09",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "maria-hba1c-2025-06-09",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "4548-4",
+              "display": "Hemoglobin A1c/Hemoglobin.total in Blood"
+            }
+          ],
+          "text": "HbA1c"
+        },
+        "subject": {
+          "reference": "Patient/maria"
+        },
+        "effectiveDateTime": "2025-06-09",
+        "valueQuantity": {
+          "value": 7.6,
+          "unit": "%",
+          "system": "http://unitsofmeasure.org",
+          "code": "%"
+        },
+        "interpretation": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation",
+                "code": "H",
+                "display": "High"
+              }
+            ]
+          }
+        ],
+        "referenceRange": [
+          {
+            "high": {
+              "value": 7,
+              "unit": "%",
+              "system": "http://unitsofmeasure.org",
+              "code": "%"
+            },
+            "text": "below 7"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Observation/maria-hba1c-2026-05-28",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "maria-hba1c-2026-05-28",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "4548-4",
+              "display": "Hemoglobin A1c/Hemoglobin.total in Blood"
+            }
+          ],
+          "text": "HbA1c"
+        },
+        "subject": {
+          "reference": "Patient/maria"
+        },
+        "encounter": {
+          "reference": "Encounter/maria-visit-2026-05-28"
+        },
+        "effectiveDateTime": "2026-05-28",
+        "valueQuantity": {
+          "value": 8.4,
+          "unit": "%",
+          "system": "http://unitsofmeasure.org",
+          "code": "%"
+        },
+        "interpretation": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation",
+                "code": "H",
+                "display": "High"
+              }
+            ]
+          }
+        ],
+        "referenceRange": [
+          {
+            "high": {
+              "value": 7,
+              "unit": "%",
+              "system": "http://unitsofmeasure.org",
+              "code": "%"
+            },
+            "text": "below 7"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Observation/maria-urine-albumin-2025-06-09",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "maria-urine-albumin-2025-06-09",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "9318-7",
+              "display": "Albumin/Creatinine [Mass Ratio] in Urine"
+            }
+          ],
+          "text": "Urine albumin/creatinine ratio"
+        },
+        "subject": {
+          "reference": "Patient/maria"
+        },
+        "effectiveDateTime": "2025-06-09",
+        "valueQuantity": {
+          "value": 18,
+          "unit": "mg/g",
+          "system": "http://unitsofmeasure.org",
+          "code": "mg/g"
+        },
+        "referenceRange": [
+          {
+            "high": {
+              "value": 30,
+              "unit": "mg/g",
+              "system": "http://unitsofmeasure.org",
+              "code": "mg/g"
+            },
+            "text": "below 30"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Observation/maria-egfr-2025-06-09",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "maria-egfr-2025-06-09",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "98979-8",
+              "display": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI 2021)/1.73 sq M"
+            }
+          ],
+          "text": "eGFR"
+        },
+        "subject": {
+          "reference": "Patient/maria"
+        },
+        "effectiveDateTime": "2025-06-09",
+        "valueQuantity": {
+          "value": 88,
+          "unit": "mL/min/1.73 m²",
+          "system": "http://unitsofmeasure.org",
+          "code": "mL/min/{1.73_m2}"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Observation/maria-egfr-2026-05-28",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "maria-egfr-2026-05-28",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "98979-8",
+              "display": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI 2021)/1.73 sq M"
+            }
+          ],
+          "text": "eGFR"
+        },
+        "subject": {
+          "reference": "Patient/maria"
+        },
+        "encounter": {
+          "reference": "Encounter/maria-visit-2026-05-28"
+        },
+        "effectiveDateTime": "2026-05-28",
+        "valueQuantity": {
+          "value": 84,
+          "unit": "mL/min/1.73 m²",
+          "system": "http://unitsofmeasure.org",
+          "code": "mL/min/{1.73_m2}"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Observation/maria-ldl-2026-05-28",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "maria-ldl-2026-05-28",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "2089-1",
+              "display": "Cholesterol in LDL [Mass/volume] in Serum or Plasma"
+            }
+          ],
+          "text": "LDL cholesterol"
+        },
+        "subject": {
+          "reference": "Patient/maria"
+        },
+        "encounter": {
+          "reference": "Encounter/maria-visit-2026-05-28"
+        },
+        "effectiveDateTime": "2026-05-28",
+        "valueQuantity": {
+          "value": 131,
+          "unit": "mg/dL",
+          "system": "http://unitsofmeasure.org",
+          "code": "mg/dL"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Observation/maria-blood-pressure-2025-06-09",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "maria-blood-pressure-2025-06-09",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "85354-9",
+              "display": "Blood pressure panel with all children optional"
+            }
+          ],
+          "text": "Blood pressure"
+        },
+        "subject": {
+          "reference": "Patient/maria"
+        },
+        "effectiveDateTime": "2025-06-09",
+        "component": [
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "8480-6",
+                  "display": "Systolic blood pressure"
+                }
+              ],
+              "text": "Upper number"
+            },
+            "valueQuantity": {
+              "value": 134,
+              "unit": "mmHg",
+              "system": "http://unitsofmeasure.org",
+              "code": "mm[Hg]"
+            }
+          },
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "8462-4",
+                  "display": "Diastolic blood pressure"
+                }
+              ],
+              "text": "Lower number"
+            },
+            "valueQuantity": {
+              "value": 82,
+              "unit": "mmHg",
+              "system": "http://unitsofmeasure.org",
+              "code": "mm[Hg]"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Observation/maria-blood-pressure-2026-05-28",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "maria-blood-pressure-2026-05-28",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "85354-9",
+              "display": "Blood pressure panel with all children optional"
+            }
+          ],
+          "text": "Blood pressure"
+        },
+        "subject": {
+          "reference": "Patient/maria"
+        },
+        "encounter": {
+          "reference": "Encounter/maria-visit-2026-05-28"
+        },
+        "effectiveDateTime": "2026-05-28",
+        "component": [
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "8480-6",
+                  "display": "Systolic blood pressure"
+                }
+              ],
+              "text": "Upper number"
+            },
+            "valueQuantity": {
+              "value": 142,
+              "unit": "mmHg",
+              "system": "http://unitsofmeasure.org",
+              "code": "mm[Hg]"
+            }
+          },
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "8462-4",
+                  "display": "Diastolic blood pressure"
+                }
+              ],
+              "text": "Lower number"
+            },
+            "valueQuantity": {
+              "value": 86,
+              "unit": "mmHg",
+              "system": "http://unitsofmeasure.org",
+              "code": "mm[Hg]"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Observation/maria-weight-2025-06-09",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "maria-weight-2025-06-09",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "29463-7",
+              "display": "Body weight"
+            }
+          ],
+          "text": "Weight"
+        },
+        "subject": {
+          "reference": "Patient/maria"
+        },
+        "effectiveDateTime": "2025-06-09",
+        "valueQuantity": {
+          "value": 82.1,
+          "unit": "kg",
+          "system": "http://unitsofmeasure.org",
+          "code": "kg"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Observation/maria-weight-2026-05-28",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "maria-weight-2026-05-28",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "29463-7",
+              "display": "Body weight"
+            }
+          ],
+          "text": "Weight"
+        },
+        "subject": {
+          "reference": "Patient/maria"
+        },
+        "encounter": {
+          "reference": "Encounter/maria-visit-2026-05-28"
+        },
+        "effectiveDateTime": "2026-05-28",
+        "valueQuantity": {
+          "value": 84.6,
+          "unit": "kg",
+          "system": "http://unitsofmeasure.org",
+          "code": "kg"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Procedure/maria-eye-exam-2024-02-13",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "maria-eye-exam-2024-02-13",
+        "status": "completed",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "134395001",
+              "display": "Diabetic retinopathy screening"
+            }
+          ],
+          "text": "Eye exam"
+        },
+        "subject": {
+          "reference": "Patient/maria"
+        },
+        "performedDateTime": "2024-02-13",
+        "outcome": {
+          "text": "No retinopathy"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Procedure/maria-foot-exam-2026-05-28",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "maria-foot-exam-2026-05-28",
+        "status": "completed",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "401191002",
+              "display": "Diabetic foot examination"
+            }
+          ],
+          "text": "Foot exam"
+        },
+        "subject": {
+          "reference": "Patient/maria"
+        },
+        "encounter": {
+          "reference": "Encounter/maria-visit-2026-05-28"
+        },
+        "performedDateTime": "2026-05-28",
+        "outcome": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "17621005",
+              "display": "Normal"
+            }
+          ],
+          "text": "Normal"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Procedure/maria-mammogram-2025-10-14",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "maria-mammogram-2025-10-14",
+        "status": "completed",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "24623002",
+              "display": "Screening mammography"
+            }
+          ],
+          "text": "Mammogram"
+        },
+        "subject": {
+          "reference": "Patient/maria"
+        },
+        "performedDateTime": "2025-10-14",
+        "outcome": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "17621005",
+              "display": "Normal"
+            }
+          ],
+          "text": "Normal"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Procedure/maria-colonoscopy-2021-04-02",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "maria-colonoscopy-2021-04-02",
+        "status": "completed",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "73761001",
+              "display": "Colonoscopy"
+            }
+          ],
+          "text": "Colonoscopy"
+        },
+        "subject": {
+          "reference": "Patient/maria"
+        },
+        "performedDateTime": "2021-04-02",
+        "outcome": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "17621005",
+              "display": "Normal"
+            }
+          ],
+          "text": "Normal"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Observation/maria-cervical-screening-2023-08-21",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "maria-cervical-screening-2023-08-21",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "82675-0",
+              "display": "Human papilloma virus 16+18+31+33+35+39+45+51+52+56+58+59+66+68 DNA [Presence] in Cervix by NAA with probe detection"
+            }
+          ],
+          "text": "Cervical screening (HPV)"
+        },
+        "subject": {
+          "reference": "Patient/maria"
+        },
+        "effectiveDateTime": "2023-08-21",
+        "valueCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "17621005",
+              "display": "Normal"
+            }
+          ],
+          "text": "Normal"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Immunization/maria-flu-vaccine-2026-09-30",
+      "resource": {
+        "resourceType": "Immunization",
+        "id": "maria-flu-vaccine-2026-09-30",
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/cvx",
+              "code": "88",
+              "display": "influenza, unspecified formulation"
+            }
+          ],
+          "text": "Flu vaccine"
+        },
+        "patient": {
+          "reference": "Patient/maria"
+        },
+        "occurrenceDateTime": "2026-09-30"
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Immunization/maria-pneumococcal-vaccine-2025-11-03",
+      "resource": {
+        "resourceType": "Immunization",
+        "id": "maria-pneumococcal-vaccine-2025-11-03",
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/cvx",
+              "code": "216",
+              "display": "Pneumococcal conjugate PCV20, polysaccharide CRM197 conjugate, adjuvant, PF"
+            }
+          ],
+          "text": "Pneumococcal vaccine (PCV20)"
+        },
+        "patient": {
+          "reference": "Patient/maria"
+        },
+        "occurrenceDateTime": "2025-11-03"
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Immunization/maria-shingles-vaccine-2023-05-16",
+      "resource": {
+        "resourceType": "Immunization",
+        "id": "maria-shingles-vaccine-2023-05-16",
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/cvx",
+              "code": "187",
+              "display": "zoster recombinant"
+            }
+          ],
+          "text": "Shingles vaccine"
+        },
+        "patient": {
+          "reference": "Patient/maria"
+        },
+        "occurrenceDateTime": "2023-05-16",
+        "protocolApplied": [
+          {
+            "doseNumberPositiveInt": 2
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Immunization/maria-tetanus-vaccine-2020-07-08",
+      "resource": {
+        "resourceType": "Immunization",
+        "id": "maria-tetanus-vaccine-2020-07-08",
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/cvx",
+              "code": "139",
+              "display": "Td(adult) unspecified formulation"
+            }
+          ],
+          "text": "Tetanus vaccine"
+        },
+        "patient": {
+          "reference": "Patient/maria"
+        },
+        "occurrenceDateTime": "2020-07-08"
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Encounter/maria-visit-2026-05-28",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "maria-visit-2026-05-28",
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "type": [
+          {
+            "text": "Visit"
+          }
+        ],
+        "subject": {
+          "reference": "Patient/maria"
+        },
+        "reasonCode": [
+          {
+            "text": "Diabetes follow-up"
+          }
+        ],
+        "period": {
+          "start": "2026-05-28",
+          "end": "2026-05-28"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/DocumentReference/maria-note-2026-05-28",
+      "resource": {
+        "resourceType": "DocumentReference",
+        "id": "maria-note-2026-05-28",
+        "status": "current",
+        "type": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "11506-3",
+              "display": "Progress Note"
+            }
+          ],
+          "text": "Visit note"
+        },
+        "subject": {
+          "reference": "Patient/maria"
+        },
+        "description": "HbA1c went up, repeat test in 3 months",
+        "content": [
+          {
+            "attachment": {
+              "contentType": "text/plain",
+              "language": "en-US",
+              "data": "RGlhYmV0ZXMgZm9sbG93LXVwLiBIYkExYyB3ZW50IHVwIGZyb20gNy42ICUgbGFzdCB5ZWFyIHRvIDguNCAlLiBTaGUgc3RhcnRlZCBhIG5ldyBqb2IgYW5kIGVhdHMgb3V0IG1vcmUgc2luY2UgdGhlbi4gRm9vdCBleGFtIGlzIG5vcm1hbC4gV2UgdGFsa2VkIGFib3V0IGZvb2QgY2hvaWNlcyBhbmQgcmVndWxhciB3YWxraW5nLiBQbGFuOiByZXBlYXQgSGJBMWMgaW4gMyBtb250aHMu",
+              "title": "Visit note",
+              "creation": "2026-05-28"
+            }
+          }
+        ],
+        "context": {
+          "encounter": [
+            {
+              "reference": "Encounter/maria-visit-2026-05-28"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Communication/maria-phone-call-2026-10-02",
+      "resource": {
+        "resourceType": "Communication",
+        "id": "maria-phone-call-2026-10-02",
+        "status": "completed",
+        "medium": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v3-ParticipationMode",
+                "code": "PHONE",
+                "display": "telephone"
+              }
+            ],
+            "text": "Phone"
+          }
+        ],
+        "subject": {
+          "reference": "Patient/maria"
+        },
+        "topic": {
+          "text": "Asked for a refill"
+        },
+        "sent": "2026-10-02",
+        "sender": {
+          "reference": "Patient/maria"
+        },
+        "payload": [
+          {
+            "contentString": "Patient called to ask for a refill. She also mentions tingling in both feet at night for about a month. Told her to bring it up at the next visit."
+          }
+        ]
+      }
+    }
+  ]
+}

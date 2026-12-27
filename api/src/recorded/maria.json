@@ -1,0 +1,192 @@
+{
+  "patientId": "maria",
+  "createdAt": "2026-12-27T12:40:56.261Z",
+  "model": "@cf/zai-org/glm-4.7-flash",
+  "steps": [
+    "Opening the record of Maria Alvarez",
+    "Reading problems, medicines, allergies, results and prevention",
+    "Reading 2 visit notes",
+    "Found in a note: numb or tingling feet",
+    "Checking 19 medical rules",
+    "The rules found 5 points that need attention",
+    "Writing the preparation",
+    "Checking every statement against the record"
+  ],
+  "facts": [
+    {
+      "fact": "numb-or-tingling-feet",
+      "source": "R27"
+    }
+  ],
+  "removed": [],
+  "brief": {
+    "summary": [
+      {
+        "id": "summary-1",
+        "text": "Maria Alvarez is a 58-year-old woman with type 2 diabetes since 2019 and hypertension since 2016.",
+        "sources": [
+          "R2",
+          "R3"
+        ]
+      },
+      {
+        "id": "summary-2",
+        "text": "Her latest HbA1c is 8.4% (high), blood pressure 142/86 mmHg, LDL cholesterol 131 mg/dL, weight 84.6 kg.",
+        "sources": [
+          "R7",
+          "R10",
+          "R9",
+          "R11"
+        ]
+      },
+      {
+        "id": "summary-3",
+        "text": "She takes metformin 1000 mg twice daily and lisinopril 10 mg once daily.",
+        "sources": [
+          "R4",
+          "R5"
+        ]
+      },
+      {
+        "id": "summary-4",
+        "text": "Her last foot exam was normal on May 28, 2026.",
+        "sources": [
+          "R19"
+        ]
+      }
+    ],
+    "changes": [
+      {
+        "id": "changes-1",
+        "text": "Phone call on October 2, 2026: patient reports tingling in both feet at night for about a month.",
+        "sources": [
+          "R27"
+        ]
+      },
+      {
+        "id": "changes-2",
+        "text": "Patient called to ask for a refill.",
+        "sources": [
+          "R27"
+        ]
+      }
+    ],
+    "attention": [
+      {
+        "id": "F1",
+        "rule": "diabetes-feet",
+        "kind": "watch",
+        "title": "New numbness or tingling in the feet",
+        "text": "The phone call on October 2, 2026 mentions numbness or tingling in the feet. The last foot exam was before that, on May 28, 2026: consider checking the feet again.",
+        "sources": [
+          "R27",
+          "R19",
+          "R2"
+        ],
+        "question": "When did the numbness or tingling in your feet begin, and is it getting worse?",
+        "guideline": {
+          "name": "ADA Standards of Care 2027, 12.22 and 12.23",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13875137/"
+        }
+      },
+      {
+        "id": "F2",
+        "rule": "diabetes-a1c",
+        "kind": "overdue",
+        "title": "HbA1c test overdue",
+        "text": "The last HbA1c was 8.4 % on May 28, 2026, above the goal of 7 %. The next one was planned for August 2026.",
+        "sources": [
+          "R7",
+          "R28",
+          "R2"
+        ],
+        "question": "Have you had an HbA1c test somewhere else since May 2026?",
+        "guideline": {
+          "name": "ADA Standards of Care 2027, 6.2",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13875141/"
+        }
+      },
+      {
+        "id": "F3",
+        "rule": "diabetes-urine-albumin",
+        "kind": "overdue",
+        "title": "Urine albumin test overdue",
+        "text": "The last urine albumin test was on June 9, 2025 (18 mg/g). The yearly test has been due since June 2026.",
+        "sources": [
+          "R13",
+          "R2"
+        ],
+        "question": "Have you had a urine test for your kidneys since June 2025?",
+        "guideline": {
+          "name": "ADA Standards of Care 2027, 11.1",
+          "url": "https://professional.diabetes.org/standards-of-care"
+        }
+      },
+      {
+        "id": "F4",
+        "rule": "diabetes-eye-exam",
+        "kind": "overdue",
+        "title": "Eye exam overdue",
+        "text": "The last eye exam was on February 13, 2024. Even the longest interval of 2 years, meant for people at goal and without retinopathy, ended in February 2026.",
+        "sources": [
+          "R22",
+          "R2"
+        ],
+        "question": "Have you been to an eye doctor since February 2024?",
+        "guideline": {
+          "name": "ADA Standards of Care 2027, 12.5",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13875137/"
+        }
+      },
+      {
+        "id": "F5",
+        "rule": "diabetes-statin",
+        "kind": "overdue",
+        "title": "Diabetes without a statin",
+        "text": "At age 58 with type 2 diabetes a statin is recommended, but none is on the medicine list. The last LDL cholesterol was 131 mg/dL on May 28, 2026: worth discussing.",
+        "sources": [
+          "R2",
+          "R9"
+        ],
+        "question": "Have you ever taken a medicine for high cholesterol?",
+        "guideline": {
+          "name": "ADA Standards of Care 2027, 10.19",
+          "url": "https://professional.diabetes.org/standards-of-care"
+        }
+      }
+    ],
+    "questions": [
+      {
+        "id": "questions-1",
+        "text": "When did the numbness or tingling in your feet begin, and is it getting worse?",
+        "sources": [
+          "R27",
+          "R19",
+          "R2"
+        ]
+      },
+      {
+        "id": "questions-2",
+        "text": "Have you had an HbA1c test somewhere else since May 2026?",
+        "sources": [
+          "R7",
+          "R28",
+          "R2"
+        ]
+      },
+      {
+        "id": "questions-3",
+        "text": "Have you had a urine test for your kidneys since June 2025?",
+        "sources": [
+          "R13",
+          "R2"
+        ]
+      }
+    ],
+    "message": {
+      "id": "message",
+      "text": "Hello Maria, your appointment is on Monday, January 4 at 9:00. Please bring all your medicines, also from other clinics or without a prescription.",
+      "sources": []
+    }
+  }
+}

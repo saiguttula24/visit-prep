@@ -1,0 +1,193 @@
+{
+  "patientId": "james",
+  "createdAt": "2026-12-27T12:41:05.130Z",
+  "model": "@cf/zai-org/glm-4.7-flash",
+  "steps": [
+    "Opening the record of James Okafor",
+    "Reading problems, medicines, allergies, results and prevention",
+    "Reading 2 visit notes and 1 letter",
+    "Found in a note: more tired than usual",
+    "Found in a letter: ibuprofen, which is not in the medicine list",
+    "Checking 19 medical rules",
+    "The rules found 4 points that need attention",
+    "Writing the preparation",
+    "Checking every statement against the record"
+  ],
+  "facts": [
+    {
+      "fact": "tiredness",
+      "source": "R25"
+    },
+    {
+      "fact": "takes-medicine",
+      "value": "ibuprofen",
+      "source": "R27"
+    }
+  ],
+  "removed": [],
+  "brief": {
+    "summary": [
+      {
+        "id": "summary-1",
+        "text": "James Okafor, 71, has chronic kidney disease stage 3, osteoarthritis of the right knee, atrial fibrillation, and hypertension.",
+        "sources": [
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ]
+      },
+      {
+        "id": "summary-2",
+        "text": "Current medicines: apixaban 5 mg twice daily, metoprolol succinate 50 mg once daily, losartan 50 mg once daily.",
+        "sources": [
+          "R6",
+          "R7",
+          "R8"
+        ]
+      },
+      {
+        "id": "summary-3",
+        "text": "Latest results: eGFR 39 mL/min/1.73 m² (low), hemoglobin 12.1 g/dL (low), potassium 4.9 mmol/L, blood pressure 138/78 mmHg.",
+        "sources": [
+          "R10",
+          "R11",
+          "R12",
+          "R13"
+        ]
+      }
+    ],
+    "changes": [
+      {
+        "id": "changes-1",
+        "text": "Phone call on December 29, 2026: patient reports more tired than usual for two weeks.",
+        "sources": [
+          "R25"
+        ]
+      },
+      {
+        "id": "changes-2",
+        "text": "Letter from urgent care clinic on December 19, 2026: right knee pain after gardening, prescribed ibuprofen 600 mg three times daily for three weeks.",
+        "sources": [
+          "R27"
+        ]
+      },
+      {
+        "id": "changes-3",
+        "text": "Flu vaccine given on October 12, 2026.",
+        "sources": [
+          "R20"
+        ]
+      }
+    ],
+    "attention": [
+      {
+        "id": "F1",
+        "rule": "anticoagulant-nsaid",
+        "kind": "safety",
+        "title": "Ibuprofen together with the blood thinner apixaban",
+        "text": "The blood thinner apixaban together with ibuprofen (letter of December 19, 2026) raises the risk of serious bleeding. Check whether the ibuprofen is still being taken.",
+        "sources": [
+          "R27",
+          "R6"
+        ],
+        "question": "Are you still taking the ibuprofen from the urgent care clinic? How much, and since when?",
+        "guideline": {
+          "name": "FDA label of Eliquis (apixaban), 5.2 and 7.3",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0"
+        }
+      },
+      {
+        "id": "F2",
+        "rule": "kidney-nsaid",
+        "kind": "safety",
+        "title": "Ibuprofen with reduced kidney function",
+        "text": "The last eGFR was 39 on July 15, 2026, and ibuprofen (letter of December 19, 2026) can make kidney function worse, above all together with losartan. Check whether the ibuprofen is still being taken.",
+        "sources": [
+          "R27",
+          "R10",
+          "R2",
+          "R8"
+        ],
+        "question": "Are you still taking the ibuprofen from the urgent care clinic? How much, and since when?",
+        "guideline": {
+          "name": "KDIGO 2024 CKD guideline, 4.1.1 and 4.1.3",
+          "url": "https://kdigo.org/wp-content/uploads/2026/04/KDIGO-2024-CKD-Guideline.pdf#page=131"
+        }
+      },
+      {
+        "id": "F3",
+        "rule": "kidney-function-falling",
+        "kind": "watch",
+        "title": "Kidney function falling, repeat test late",
+        "text": "eGFR fell from 52 on July 22, 2025 to 39 on July 15, 2026, a drop of 25 %. The repeat test planned for October 2026 is not on record.",
+        "sources": [
+          "R10",
+          "R14",
+          "R18",
+          "R26"
+        ],
+        "question": "Have you had a blood test somewhere else since July 2026?",
+        "guideline": {
+          "name": "KDIGO 2024 CKD guideline, 2.1.3",
+          "url": "https://kdigo.org/wp-content/uploads/2026/04/KDIGO-2024-CKD-Guideline.pdf#page=81"
+        }
+      },
+      {
+        "id": "F4",
+        "rule": "hemoglobin-falling",
+        "kind": "watch",
+        "title": "Hemoglobin falling on a blood thinner",
+        "text": "Hemoglobin fell from 13.9 g/dL on July 22, 2025 to 12.1 g/dL on July 15, 2026 while on the blood thinner apixaban. The phone call on December 29, 2026 also mentions tiredness: check whether there are signs of blood loss.",
+        "sources": [
+          "R11",
+          "R15",
+          "R19",
+          "R6",
+          "R25"
+        ],
+        "question": "Have you noticed any bleeding, black stools or unusual bruises?",
+        "guideline": {
+          "name": "FDA label of Pradaxa (dabigatran), 5.2",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ba74e3cd-b06f-4145-b284-5fd6b84ff3c9"
+        }
+      }
+    ],
+    "questions": [
+      {
+        "id": "questions-1",
+        "text": "Are you still taking the ibuprofen from the urgent care clinic? How much, and since when?",
+        "sources": [
+          "R27",
+          "R6"
+        ]
+      },
+      {
+        "id": "questions-2",
+        "text": "Have you had a blood test somewhere else since July 2026?",
+        "sources": [
+          "R10",
+          "R14",
+          "R18",
+          "R26"
+        ]
+      },
+      {
+        "id": "questions-3",
+        "text": "Have you noticed any bleeding, black stools or unusual bruises?",
+        "sources": [
+          "R11",
+          "R15",
+          "R19",
+          "R6",
+          "R25"
+        ]
+      }
+    ],
+    "message": {
+      "id": "message",
+      "text": "Hello James, your appointment is on Monday, January 4 at 9:40. Please bring all medicines you are taking, including any from other clinics or without a prescription.",
+      "sources": []
+    }
+  }
+}

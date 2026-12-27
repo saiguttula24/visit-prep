@@ -1,0 +1,968 @@
+{
+  "resourceType": "Bundle",
+  "id": "robert",
+  "meta": {
+    "security": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+        "code": "HTEST",
+        "display": "test health data"
+      }
+    ]
+  },
+  "type": "collection",
+  "entry": [
+    {
+      "fullUrl": "https://visitprep.example/fhir/Patient/robert",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "robert",
+        "name": [
+          {
+            "use": "official",
+            "text": "Robert Novak",
+            "family": "Novak",
+            "given": [
+              "Robert"
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1959-02-08"
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Appointment/robert-appointment-2027-01-04",
+      "resource": {
+        "resourceType": "Appointment",
+        "id": "robert-appointment-2027-01-04",
+        "status": "booked",
+        "reasonCode": [
+          {
+            "text": "COPD check-up"
+          }
+        ],
+        "start": "2027-01-04T11:00:00-05:00",
+        "end": "2027-01-04T11:40:00-05:00",
+        "participant": [
+          {
+            "actor": {
+              "reference": "Patient/robert"
+            },
+            "status": "accepted"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Condition/robert-copd",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "robert-copd",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "confirmed",
+              "display": "Confirmed"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item",
+                "display": "Problem List Item"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10-cm",
+              "code": "J44.9",
+              "display": "Chronic obstructive pulmonary disease, unspecified"
+            }
+          ],
+          "text": "COPD"
+        },
+        "subject": {
+          "reference": "Patient/robert"
+        },
+        "onsetDateTime": "2019"
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Condition/robert-high-cholesterol",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "robert-high-cholesterol",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "confirmed",
+              "display": "Confirmed"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item",
+                "display": "Problem List Item"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10-cm",
+              "code": "E78.00",
+              "display": "Pure hypercholesterolemia, unspecified"
+            }
+          ],
+          "text": "High cholesterol"
+        },
+        "subject": {
+          "reference": "Patient/robert"
+        },
+        "onsetDateTime": "2012"
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Observation/robert-smoking-2026-04-21",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "robert-smoking-2026-04-21",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "social-history",
+                "display": "Social History"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "72166-2",
+              "display": "Tobacco smoking status"
+            }
+          ],
+          "text": "Smoking"
+        },
+        "subject": {
+          "reference": "Patient/robert"
+        },
+        "encounter": {
+          "reference": "Encounter/robert-visit-2026-04-21"
+        },
+        "effectiveDateTime": "2026-04-21",
+        "valueCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "8517006",
+              "display": "Ex-smoker"
+            }
+          ],
+          "text": "Former smoker"
+        },
+        "component": [
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "401201003",
+                  "display": "Cigarette pack-years"
+                }
+              ],
+              "text": "Pack-years"
+            },
+            "valueQuantity": {
+              "value": 40,
+              "unit": "pack-years",
+              "system": "http://unitsofmeasure.org",
+              "code": "{pack-years}"
+            }
+          },
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "74010-0",
+                  "display": "Date quit tobacco smoking"
+                }
+              ],
+              "text": "Quit smoking"
+            },
+            "valueDateTime": "2018-06"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/AllergyIntolerance/robert-no-known-allergies",
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "id": "robert-no-known-allergies",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+              "code": "confirmed",
+              "display": "Confirmed"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "716186003",
+              "display": "No known allergy"
+            }
+          ],
+          "text": "No known allergies"
+        },
+        "patient": {
+          "reference": "Patient/robert"
+        },
+        "recordedDate": "2026-04-21"
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/MedicationRequest/robert-tiotropium",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "robert-tiotropium",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "485032",
+              "display": "tiotropium 0.018 MG Inhalation Powder"
+            }
+          ],
+          "text": "Tiotropium inhaler 18 mcg"
+        },
+        "subject": {
+          "reference": "Patient/robert"
+        },
+        "authoredOn": "2019",
+        "dosageInstruction": [
+          {
+            "text": "once a day",
+            "timing": {
+              "repeat": {
+                "frequency": 1,
+                "period": 1,
+                "periodUnit": "d"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/MedicationRequest/robert-albuterol",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "robert-albuterol",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "745678",
+              "display": "albuterol Metered Dose Inhaler"
+            }
+          ],
+          "text": "Albuterol inhaler"
+        },
+        "subject": {
+          "reference": "Patient/robert"
+        },
+        "authoredOn": "2019",
+        "dosageInstruction": [
+          {
+            "text": "when needed",
+            "asNeededBoolean": true
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/MedicationRequest/robert-atorvastatin",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "robert-atorvastatin",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "617311",
+              "display": "atorvastatin 40 MG Oral Tablet"
+            }
+          ],
+          "text": "Atorvastatin 40 mg"
+        },
+        "subject": {
+          "reference": "Patient/robert"
+        },
+        "authoredOn": "2012",
+        "dosageInstruction": [
+          {
+            "text": "once a day",
+            "timing": {
+              "repeat": {
+                "frequency": 1,
+                "period": 1,
+                "periodUnit": "d"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Observation/robert-fev1-2025-04-08",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "robert-fev1-2025-04-08",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "procedure",
+                "display": "Procedure"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "20152-5",
+              "display": "FEV1 measured/predicted"
+            }
+          ],
+          "text": "FEV1"
+        },
+        "subject": {
+          "reference": "Patient/robert"
+        },
+        "effectiveDateTime": "2025-04-08",
+        "valueQuantity": {
+          "value": 58,
+          "unit": "% of predicted",
+          "system": "http://unitsofmeasure.org",
+          "code": "%"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Observation/robert-fev1-2026-04-21",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "robert-fev1-2026-04-21",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "procedure",
+                "display": "Procedure"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "20152-5",
+              "display": "FEV1 measured/predicted"
+            }
+          ],
+          "text": "FEV1"
+        },
+        "subject": {
+          "reference": "Patient/robert"
+        },
+        "encounter": {
+          "reference": "Encounter/robert-visit-2026-04-21"
+        },
+        "effectiveDateTime": "2026-04-21",
+        "valueQuantity": {
+          "value": 54,
+          "unit": "% of predicted",
+          "system": "http://unitsofmeasure.org",
+          "code": "%"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Observation/robert-oxygen-saturation-2026-04-21",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "robert-oxygen-saturation-2026-04-21",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "2708-6",
+              "display": "Oxygen saturation in Arterial blood"
+            },
+            {
+              "system": "http://loinc.org",
+              "code": "59408-5",
+              "display": "Oxygen saturation in Arterial blood by Pulse oximetry"
+            }
+          ],
+          "text": "Oxygen saturation"
+        },
+        "subject": {
+          "reference": "Patient/robert"
+        },
+        "encounter": {
+          "reference": "Encounter/robert-visit-2026-04-21"
+        },
+        "effectiveDateTime": "2026-04-21",
+        "valueQuantity": {
+          "value": 94,
+          "unit": "%",
+          "system": "http://unitsofmeasure.org",
+          "code": "%"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Observation/robert-ldl-2026-04-21",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "robert-ldl-2026-04-21",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "2089-1",
+              "display": "Cholesterol in LDL [Mass/volume] in Serum or Plasma"
+            }
+          ],
+          "text": "LDL cholesterol"
+        },
+        "subject": {
+          "reference": "Patient/robert"
+        },
+        "encounter": {
+          "reference": "Encounter/robert-visit-2026-04-21"
+        },
+        "effectiveDateTime": "2026-04-21",
+        "valueQuantity": {
+          "value": 78,
+          "unit": "mg/dL",
+          "system": "http://unitsofmeasure.org",
+          "code": "mg/dL"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Observation/robert-blood-pressure-2026-04-21",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "robert-blood-pressure-2026-04-21",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "85354-9",
+              "display": "Blood pressure panel with all children optional"
+            }
+          ],
+          "text": "Blood pressure"
+        },
+        "subject": {
+          "reference": "Patient/robert"
+        },
+        "encounter": {
+          "reference": "Encounter/robert-visit-2026-04-21"
+        },
+        "effectiveDateTime": "2026-04-21",
+        "component": [
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "8480-6",
+                  "display": "Systolic blood pressure"
+                }
+              ],
+              "text": "Upper number"
+            },
+            "valueQuantity": {
+              "value": 128,
+              "unit": "mmHg",
+              "system": "http://unitsofmeasure.org",
+              "code": "mm[Hg]"
+            }
+          },
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "8462-4",
+                  "display": "Diastolic blood pressure"
+                }
+              ],
+              "text": "Lower number"
+            },
+            "valueQuantity": {
+              "value": 76,
+              "unit": "mmHg",
+              "system": "http://unitsofmeasure.org",
+              "code": "mm[Hg]"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Procedure/robert-colonoscopy-2017-05-23",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "robert-colonoscopy-2017-05-23",
+        "status": "completed",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "73761001",
+              "display": "Colonoscopy"
+            }
+          ],
+          "text": "Colonoscopy"
+        },
+        "subject": {
+          "reference": "Patient/robert"
+        },
+        "performedDateTime": "2017-05-23",
+        "outcome": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "17621005",
+              "display": "Normal"
+            }
+          ],
+          "text": "Normal"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Immunization/robert-flu-vaccine-2026-10-05",
+      "resource": {
+        "resourceType": "Immunization",
+        "id": "robert-flu-vaccine-2026-10-05",
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/cvx",
+              "code": "88",
+              "display": "influenza, unspecified formulation"
+            }
+          ],
+          "text": "Flu vaccine"
+        },
+        "patient": {
+          "reference": "Patient/robert"
+        },
+        "occurrenceDateTime": "2026-10-05"
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Immunization/robert-rsv-vaccine-2025-10-08",
+      "resource": {
+        "resourceType": "Immunization",
+        "id": "robert-rsv-vaccine-2025-10-08",
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/cvx",
+              "code": "304",
+              "display": "Respiratory syncytial virus (RSV), unspecified"
+            }
+          ],
+          "text": "RSV vaccine"
+        },
+        "patient": {
+          "reference": "Patient/robert"
+        },
+        "occurrenceDateTime": "2025-10-08"
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Immunization/robert-shingles-vaccine-2021-01-19",
+      "resource": {
+        "resourceType": "Immunization",
+        "id": "robert-shingles-vaccine-2021-01-19",
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/cvx",
+              "code": "187",
+              "display": "zoster recombinant"
+            }
+          ],
+          "text": "Shingles vaccine"
+        },
+        "patient": {
+          "reference": "Patient/robert"
+        },
+        "occurrenceDateTime": "2021-01-19",
+        "protocolApplied": [
+          {
+            "doseNumberPositiveInt": 2
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Immunization/robert-tetanus-vaccine-2022-06-14",
+      "resource": {
+        "resourceType": "Immunization",
+        "id": "robert-tetanus-vaccine-2022-06-14",
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/cvx",
+              "code": "139",
+              "display": "Td(adult) unspecified formulation"
+            }
+          ],
+          "text": "Tetanus vaccine"
+        },
+        "patient": {
+          "reference": "Patient/robert"
+        },
+        "occurrenceDateTime": "2022-06-14"
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Encounter/robert-urgent-care-2026-03-17",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "robert-urgent-care-2026-03-17",
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "type": [
+          {
+            "text": "Urgent care"
+          }
+        ],
+        "subject": {
+          "reference": "Patient/robert"
+        },
+        "reasonCode": [
+          {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/sid/icd-10-cm",
+                "code": "J44.1",
+                "display": "Chronic obstructive pulmonary disease with (acute) exacerbation"
+              }
+            ],
+            "text": "COPD flare-up"
+          }
+        ],
+        "period": {
+          "start": "2026-03-17",
+          "end": "2026-03-17"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/DocumentReference/robert-note-2026-03-17",
+      "resource": {
+        "resourceType": "DocumentReference",
+        "id": "robert-note-2026-03-17",
+        "status": "current",
+        "type": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "11506-3",
+              "display": "Progress Note"
+            }
+          ],
+          "text": "Visit note"
+        },
+        "subject": {
+          "reference": "Patient/robert"
+        },
+        "description": "COPD flare-up, prednisone for 5 days",
+        "content": [
+          {
+            "attachment": {
+              "contentType": "text/plain",
+              "language": "en-US",
+              "data": "Q09QRCBmbGFyZS11cCB3aXRoIG1vcmUgY291Z2ggYW5kIHNob3J0bmVzcyBvZiBicmVhdGggdGhhbiB1c3VhbC4gVHJlYXRlZCB3aXRoIHByZWRuaXNvbmUgZm9yIDUgZGF5cy4=",
+              "title": "Visit note",
+              "creation": "2026-03-17"
+            }
+          }
+        ],
+        "context": {
+          "encounter": [
+            {
+              "reference": "Encounter/robert-urgent-care-2026-03-17"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Encounter/robert-visit-2026-04-21",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "robert-visit-2026-04-21",
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "type": [
+          {
+            "text": "Visit"
+          }
+        ],
+        "subject": {
+          "reference": "Patient/robert"
+        },
+        "reasonCode": [
+          {
+            "text": "COPD check-up"
+          }
+        ],
+        "period": {
+          "start": "2026-04-21",
+          "end": "2026-04-21"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/DocumentReference/robert-note-2026-04-21",
+      "resource": {
+        "resourceType": "DocumentReference",
+        "id": "robert-note-2026-04-21",
+        "status": "current",
+        "type": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "11506-3",
+              "display": "Progress Note"
+            }
+          ],
+          "text": "Visit note"
+        },
+        "subject": {
+          "reference": "Patient/robert"
+        },
+        "description": "Recovered, inhaler technique is good",
+        "content": [
+          {
+            "attachment": {
+              "contentType": "text/plain",
+              "language": "en-US",
+              "data": "Q2hlY2stdXAgYWZ0ZXIgdGhlIENPUEQgZmxhcmUtdXAgaW4gTWFyY2guIEhlIGhhcyByZWNvdmVyZWQuIFdlIGNoZWNrZWQgaGlzIGluaGFsZXIgdGVjaG5pcXVlLCB3aGljaCBpcyBnb29kLg==",
+              "title": "Visit note",
+              "creation": "2026-04-21"
+            }
+          }
+        ],
+        "context": {
+          "encounter": [
+            {
+              "reference": "Encounter/robert-visit-2026-04-21"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Encounter/robert-urgent-care-2026-10-27",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "robert-urgent-care-2026-10-27",
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "type": [
+          {
+            "text": "Urgent care"
+          }
+        ],
+        "subject": {
+          "reference": "Patient/robert"
+        },
+        "reasonCode": [
+          {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/sid/icd-10-cm",
+                "code": "J44.1",
+                "display": "Chronic obstructive pulmonary disease with (acute) exacerbation"
+              }
+            ],
+            "text": "COPD flare-up"
+          }
+        ],
+        "period": {
+          "start": "2026-10-27",
+          "end": "2026-10-27"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/DocumentReference/robert-note-2026-10-27",
+      "resource": {
+        "resourceType": "DocumentReference",
+        "id": "robert-note-2026-10-27",
+        "status": "current",
+        "type": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "11506-3",
+              "display": "Progress Note"
+            }
+          ],
+          "text": "Visit note"
+        },
+        "subject": {
+          "reference": "Patient/robert"
+        },
+        "description": "Second COPD flare-up, prednisone and an antibiotic",
+        "content": [
+          {
+            "attachment": {
+              "contentType": "text/plain",
+              "language": "en-US",
+              "data": "U2Vjb25kIENPUEQgZmxhcmUtdXAgdGhpcyB5ZWFyLCBhZ2FpbiB3aXRoIG1vcmUgY291Z2ggYW5kIHNob3J0bmVzcyBvZiBicmVhdGguIFRyZWF0ZWQgd2l0aCBwcmVkbmlzb25lIGFuZCBhbiBhbnRpYmlvdGljLg==",
+              "title": "Visit note",
+              "creation": "2026-10-27"
+            }
+          }
+        ],
+        "context": {
+          "encounter": [
+            {
+              "reference": "Encounter/robert-urgent-care-2026-10-27"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

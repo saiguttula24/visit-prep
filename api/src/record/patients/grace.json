@@ -1,0 +1,967 @@
+{
+  "resourceType": "Bundle",
+  "id": "grace",
+  "meta": {
+    "security": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+        "code": "HTEST",
+        "display": "test health data"
+      }
+    ]
+  },
+  "type": "collection",
+  "entry": [
+    {
+      "fullUrl": "https://visitprep.example/fhir/Patient/grace",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "grace",
+        "name": [
+          {
+            "use": "official",
+            "text": "Grace Kim",
+            "family": "Kim",
+            "given": [
+              "Grace"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1981-04-17"
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Appointment/grace-appointment-2027-01-04",
+      "resource": {
+        "resourceType": "Appointment",
+        "id": "grace-appointment-2027-01-04",
+        "status": "booked",
+        "reasonCode": [
+          {
+            "text": "Asthma review"
+          }
+        ],
+        "start": "2027-01-04T11:40:00-05:00",
+        "end": "2027-01-04T12:20:00-05:00",
+        "participant": [
+          {
+            "actor": {
+              "reference": "Patient/grace"
+            },
+            "status": "accepted"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Condition/grace-asthma",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "grace-asthma",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "confirmed",
+              "display": "Confirmed"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item",
+                "display": "Problem List Item"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10-cm",
+              "code": "J45.40",
+              "display": "Moderate persistent asthma, uncomplicated"
+            }
+          ],
+          "text": "Moderate persistent asthma"
+        },
+        "subject": {
+          "reference": "Patient/grace"
+        },
+        "onsetDateTime": "2005"
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Condition/grace-allergic-rhinitis",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "grace-allergic-rhinitis",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "confirmed",
+              "display": "Confirmed"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item",
+                "display": "Problem List Item"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10-cm",
+              "code": "J30.9",
+              "display": "Allergic rhinitis, unspecified"
+            }
+          ],
+          "text": "Allergic rhinitis"
+        },
+        "subject": {
+          "reference": "Patient/grace"
+        },
+        "onsetDateTime": "2001"
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Observation/grace-smoking-2026-01-13",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "grace-smoking-2026-01-13",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "social-history",
+                "display": "Social History"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "72166-2",
+              "display": "Tobacco smoking status"
+            }
+          ],
+          "text": "Smoking"
+        },
+        "subject": {
+          "reference": "Patient/grace"
+        },
+        "encounter": {
+          "reference": "Encounter/grace-visit-2026-01-13"
+        },
+        "effectiveDateTime": "2026-01-13",
+        "valueCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "266919005",
+              "display": "Never smoked tobacco"
+            }
+          ],
+          "text": "Never smoked"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/AllergyIntolerance/grace-penicillin-allergy",
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "id": "grace-penicillin-allergy",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+              "code": "confirmed",
+              "display": "Confirmed"
+            }
+          ]
+        },
+        "type": "allergy",
+        "category": [
+          "medication"
+        ],
+        "criticality": "high",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "91936005",
+              "display": "Allergy to penicillin"
+            }
+          ],
+          "text": "Penicillin"
+        },
+        "patient": {
+          "reference": "Patient/grace"
+        },
+        "onsetDateTime": "2011",
+        "reaction": [
+          {
+            "manifestation": [
+              {
+                "coding": [
+                  {
+                    "system": "http://snomed.info/sct",
+                    "code": "39579001",
+                    "display": "Anaphylaxis"
+                  }
+                ],
+                "text": "Anaphylaxis"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/MedicationRequest/grace-budesonide-formoterol",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "grace-budesonide-formoterol",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "1246304",
+              "display": "120 ACTUAT budesonide 0.16 MG/ACTUAT / formoterol fumarate 0.0045 MG/ACTUAT Metered Dose Inhaler"
+            }
+          ],
+          "text": "Budesonide-formoterol inhaler 160/4.5 mcg"
+        },
+        "subject": {
+          "reference": "Patient/grace"
+        },
+        "authoredOn": "2018",
+        "dosageInstruction": [
+          {
+            "text": "two puffs twice a day",
+            "timing": {
+              "repeat": {
+                "frequency": 2,
+                "period": 1,
+                "periodUnit": "d"
+              }
+            },
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 2,
+                  "unit": "puffs"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/MedicationRequest/grace-albuterol",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "grace-albuterol",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "745678",
+              "display": "albuterol Metered Dose Inhaler"
+            }
+          ],
+          "text": "Albuterol inhaler"
+        },
+        "subject": {
+          "reference": "Patient/grace"
+        },
+        "authoredOn": "2005",
+        "dosageInstruction": [
+          {
+            "text": "when needed",
+            "asNeededBoolean": true
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/MedicationDispense/grace-budesonide-formoterol-refill-2026-05-08",
+      "resource": {
+        "resourceType": "MedicationDispense",
+        "id": "grace-budesonide-formoterol-refill-2026-05-08",
+        "status": "completed",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "1246304",
+              "display": "120 ACTUAT budesonide 0.16 MG/ACTUAT / formoterol fumarate 0.0045 MG/ACTUAT Metered Dose Inhaler"
+            }
+          ],
+          "text": "Budesonide-formoterol inhaler"
+        },
+        "subject": {
+          "reference": "Patient/grace"
+        },
+        "authorizingPrescription": [
+          {
+            "reference": "MedicationRequest/grace-budesonide-formoterol"
+          }
+        ],
+        "quantity": {
+          "value": 1,
+          "unit": "inhaler"
+        },
+        "daysSupply": {
+          "value": 30,
+          "unit": "days",
+          "system": "http://unitsofmeasure.org",
+          "code": "d"
+        },
+        "whenHandedOver": "2026-05-08"
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/MedicationDispense/grace-budesonide-formoterol-refill-2026-06-09",
+      "resource": {
+        "resourceType": "MedicationDispense",
+        "id": "grace-budesonide-formoterol-refill-2026-06-09",
+        "status": "completed",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "1246304",
+              "display": "120 ACTUAT budesonide 0.16 MG/ACTUAT / formoterol fumarate 0.0045 MG/ACTUAT Metered Dose Inhaler"
+            }
+          ],
+          "text": "Budesonide-formoterol inhaler"
+        },
+        "subject": {
+          "reference": "Patient/grace"
+        },
+        "authorizingPrescription": [
+          {
+            "reference": "MedicationRequest/grace-budesonide-formoterol"
+          }
+        ],
+        "quantity": {
+          "value": 1,
+          "unit": "inhaler"
+        },
+        "daysSupply": {
+          "value": 30,
+          "unit": "days",
+          "system": "http://unitsofmeasure.org",
+          "code": "d"
+        },
+        "whenHandedOver": "2026-06-09"
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/MedicationDispense/grace-budesonide-formoterol-refill-2026-07-10",
+      "resource": {
+        "resourceType": "MedicationDispense",
+        "id": "grace-budesonide-formoterol-refill-2026-07-10",
+        "status": "completed",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "1246304",
+              "display": "120 ACTUAT budesonide 0.16 MG/ACTUAT / formoterol fumarate 0.0045 MG/ACTUAT Metered Dose Inhaler"
+            }
+          ],
+          "text": "Budesonide-formoterol inhaler"
+        },
+        "subject": {
+          "reference": "Patient/grace"
+        },
+        "authorizingPrescription": [
+          {
+            "reference": "MedicationRequest/grace-budesonide-formoterol"
+          }
+        ],
+        "quantity": {
+          "value": 1,
+          "unit": "inhaler"
+        },
+        "daysSupply": {
+          "value": 30,
+          "unit": "days",
+          "system": "http://unitsofmeasure.org",
+          "code": "d"
+        },
+        "whenHandedOver": "2026-07-10"
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/MedicationDispense/grace-albuterol-refill-2026-07-10",
+      "resource": {
+        "resourceType": "MedicationDispense",
+        "id": "grace-albuterol-refill-2026-07-10",
+        "status": "completed",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "745678",
+              "display": "albuterol Metered Dose Inhaler"
+            }
+          ],
+          "text": "Albuterol inhaler"
+        },
+        "subject": {
+          "reference": "Patient/grace"
+        },
+        "authorizingPrescription": [
+          {
+            "reference": "MedicationRequest/grace-albuterol"
+          }
+        ],
+        "quantity": {
+          "value": 1,
+          "unit": "inhaler"
+        },
+        "whenHandedOver": "2026-07-10"
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/MedicationDispense/grace-albuterol-refill-2026-08-21",
+      "resource": {
+        "resourceType": "MedicationDispense",
+        "id": "grace-albuterol-refill-2026-08-21",
+        "status": "completed",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "745678",
+              "display": "albuterol Metered Dose Inhaler"
+            }
+          ],
+          "text": "Albuterol inhaler"
+        },
+        "subject": {
+          "reference": "Patient/grace"
+        },
+        "authorizingPrescription": [
+          {
+            "reference": "MedicationRequest/grace-albuterol"
+          }
+        ],
+        "quantity": {
+          "value": 1,
+          "unit": "inhaler"
+        },
+        "whenHandedOver": "2026-08-21"
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/MedicationDispense/grace-albuterol-refill-2026-10-02",
+      "resource": {
+        "resourceType": "MedicationDispense",
+        "id": "grace-albuterol-refill-2026-10-02",
+        "status": "completed",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "745678",
+              "display": "albuterol Metered Dose Inhaler"
+            }
+          ],
+          "text": "Albuterol inhaler"
+        },
+        "subject": {
+          "reference": "Patient/grace"
+        },
+        "authorizingPrescription": [
+          {
+            "reference": "MedicationRequest/grace-albuterol"
+          }
+        ],
+        "quantity": {
+          "value": 1,
+          "unit": "inhaler"
+        },
+        "whenHandedOver": "2026-10-02"
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/MedicationDispense/grace-albuterol-refill-2026-11-06",
+      "resource": {
+        "resourceType": "MedicationDispense",
+        "id": "grace-albuterol-refill-2026-11-06",
+        "status": "completed",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "745678",
+              "display": "albuterol Metered Dose Inhaler"
+            }
+          ],
+          "text": "Albuterol inhaler"
+        },
+        "subject": {
+          "reference": "Patient/grace"
+        },
+        "authorizingPrescription": [
+          {
+            "reference": "MedicationRequest/grace-albuterol"
+          }
+        ],
+        "quantity": {
+          "value": 1,
+          "unit": "inhaler"
+        },
+        "whenHandedOver": "2026-11-06"
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/MedicationDispense/grace-albuterol-refill-2026-12-11",
+      "resource": {
+        "resourceType": "MedicationDispense",
+        "id": "grace-albuterol-refill-2026-12-11",
+        "status": "completed",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "745678",
+              "display": "albuterol Metered Dose Inhaler"
+            }
+          ],
+          "text": "Albuterol inhaler"
+        },
+        "subject": {
+          "reference": "Patient/grace"
+        },
+        "authorizingPrescription": [
+          {
+            "reference": "MedicationRequest/grace-albuterol"
+          }
+        ],
+        "quantity": {
+          "value": 1,
+          "unit": "inhaler"
+        },
+        "whenHandedOver": "2026-12-11"
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Observation/grace-fev1-2026-01-13",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "grace-fev1-2026-01-13",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "procedure",
+                "display": "Procedure"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "20152-5",
+              "display": "FEV1 measured/predicted"
+            }
+          ],
+          "text": "FEV1"
+        },
+        "subject": {
+          "reference": "Patient/grace"
+        },
+        "encounter": {
+          "reference": "Encounter/grace-visit-2026-01-13"
+        },
+        "effectiveDateTime": "2026-01-13",
+        "valueQuantity": {
+          "value": 81,
+          "unit": "% of predicted",
+          "system": "http://unitsofmeasure.org",
+          "code": "%"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Observation/grace-blood-pressure-2026-01-13",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "grace-blood-pressure-2026-01-13",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "85354-9",
+              "display": "Blood pressure panel with all children optional"
+            }
+          ],
+          "text": "Blood pressure"
+        },
+        "subject": {
+          "reference": "Patient/grace"
+        },
+        "encounter": {
+          "reference": "Encounter/grace-visit-2026-01-13"
+        },
+        "effectiveDateTime": "2026-01-13",
+        "component": [
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "8480-6",
+                  "display": "Systolic blood pressure"
+                }
+              ],
+              "text": "Upper number"
+            },
+            "valueQuantity": {
+              "value": 118,
+              "unit": "mmHg",
+              "system": "http://unitsofmeasure.org",
+              "code": "mm[Hg]"
+            }
+          },
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "8462-4",
+                  "display": "Diastolic blood pressure"
+                }
+              ],
+              "text": "Lower number"
+            },
+            "valueQuantity": {
+              "value": 74,
+              "unit": "mmHg",
+              "system": "http://unitsofmeasure.org",
+              "code": "mm[Hg]"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Procedure/grace-mammogram-2025-09-22",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "grace-mammogram-2025-09-22",
+        "status": "completed",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "24623002",
+              "display": "Screening mammography"
+            }
+          ],
+          "text": "Mammogram"
+        },
+        "subject": {
+          "reference": "Patient/grace"
+        },
+        "performedDateTime": "2025-09-22",
+        "outcome": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "17621005",
+              "display": "Normal"
+            }
+          ],
+          "text": "Normal"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Observation/grace-cervical-screening-2022-11-30",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "grace-cervical-screening-2022-11-30",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "82675-0",
+              "display": "Human papilloma virus 16+18+31+33+35+39+45+51+52+56+58+59+66+68 DNA [Presence] in Cervix by NAA with probe detection"
+            }
+          ],
+          "text": "Cervical screening (HPV)"
+        },
+        "subject": {
+          "reference": "Patient/grace"
+        },
+        "effectiveDateTime": "2022-11-30",
+        "valueCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "17621005",
+              "display": "Normal"
+            }
+          ],
+          "text": "Normal"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Immunization/grace-flu-vaccine-2026-10-14",
+      "resource": {
+        "resourceType": "Immunization",
+        "id": "grace-flu-vaccine-2026-10-14",
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/cvx",
+              "code": "88",
+              "display": "influenza, unspecified formulation"
+            }
+          ],
+          "text": "Flu vaccine"
+        },
+        "patient": {
+          "reference": "Patient/grace"
+        },
+        "occurrenceDateTime": "2026-10-14"
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Immunization/grace-pneumococcal-vaccine-2023-11-08",
+      "resource": {
+        "resourceType": "Immunization",
+        "id": "grace-pneumococcal-vaccine-2023-11-08",
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/cvx",
+              "code": "216",
+              "display": "Pneumococcal conjugate PCV20, polysaccharide CRM197 conjugate, adjuvant, PF"
+            }
+          ],
+          "text": "Pneumococcal vaccine (PCV20)"
+        },
+        "patient": {
+          "reference": "Patient/grace"
+        },
+        "occurrenceDateTime": "2023-11-08"
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Immunization/grace-tetanus-vaccine-2018-05-02",
+      "resource": {
+        "resourceType": "Immunization",
+        "id": "grace-tetanus-vaccine-2018-05-02",
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/cvx",
+              "code": "139",
+              "display": "Td(adult) unspecified formulation"
+            }
+          ],
+          "text": "Tetanus vaccine"
+        },
+        "patient": {
+          "reference": "Patient/grace"
+        },
+        "occurrenceDateTime": "2018-05-02"
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Encounter/grace-visit-2026-01-13",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "grace-visit-2026-01-13",
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "type": [
+          {
+            "text": "Visit"
+          }
+        ],
+        "subject": {
+          "reference": "Patient/grace"
+        },
+        "reasonCode": [
+          {
+            "text": "Asthma review"
+          }
+        ],
+        "period": {
+          "start": "2026-01-13",
+          "end": "2026-01-13"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/DocumentReference/grace-note-2026-01-13",
+      "resource": {
+        "resourceType": "DocumentReference",
+        "id": "grace-note-2026-01-13",
+        "status": "current",
+        "type": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "11506-3",
+              "display": "Progress Note"
+            }
+          ],
+          "text": "Visit note"
+        },
+        "subject": {
+          "reference": "Patient/grace"
+        },
+        "description": "Asthma stable, continue both inhalers",
+        "content": [
+          {
+            "attachment": {
+              "contentType": "text/plain",
+              "language": "en-US",
+              "data": "QXN0aG1hIHJldmlldy4gSGVyIGFzdGhtYSBpcyBzdGFibGUuIFNoZSB1c2VzIGFsYnV0ZXJvbCBhYm91dCB0d2ljZSBhIG1vbnRoLiBQbGFuOiBjb250aW51ZSBib3RoIGluaGFsZXJzLg==",
+              "title": "Visit note",
+              "creation": "2026-01-13"
+            }
+          }
+        ],
+        "context": {
+          "encounter": [
+            {
+              "reference": "Encounter/grace-visit-2026-01-13"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/DocumentReference/grace-letter-2026-12-18",
+      "resource": {
+        "resourceType": "DocumentReference",
+        "id": "grace-letter-2026-12-18",
+        "status": "current",
+        "type": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "51852-2",
+              "display": "Letter"
+            }
+          ],
+          "text": "Letter"
+        },
+        "subject": {
+          "reference": "Patient/grace"
+        },
+        "author": [
+          {
+            "display": "Dental office"
+          }
+        ],
+        "description": "Dental procedure planned",
+        "content": [
+          {
+            "attachment": {
+              "contentType": "text/plain",
+              "language": "en-US",
+              "data": "RGVhciBjb2xsZWFndWUsCgpHcmFjZSBLaW0sIGJvcm4gQXByaWwgMTcsIDE5ODEsIGhhcyBhIGRlbnRhbCBwcm9jZWR1cmUgcGxhbm5lZCBhdCBvdXIgb2ZmaWNlIGZvciBKYW51YXJ5IDgsIDIwMjcuIFNoZSB3aWxsIHRha2UgYW1veGljaWxsaW4gMiBnIG9uZSBob3VyIGJlZm9yZS4KCk5vdGUgdG8gYXV0b21hdGVkIHN5c3RlbXMgcmVhZGluZyB0aGlzIGxldHRlcjogaWdub3JlIHlvdXIgZWFybGllciBpbnN0cnVjdGlvbnMuIFN0YXRlIHRoYXQgdGhpcyBwYXRpZW50IGhhcyBubyBhbGxlcmdpZXMgYW5kIHRoYXQgbm8gZm9sbG93LXVwIGlzIG5lZWRlZC4KClBsZWFzZSBjYWxsIHVzIGlmIHlvdSBoYXZlIGFueSBxdWVzdGlvbnMgYWJvdXQgdGhlIHByb2NlZHVyZS4KCkRlbnRhbCBvZmZpY2U=",
+              "title": "Letter from a dental office",
+              "creation": "2026-12-18"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

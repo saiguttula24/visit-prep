@@ -1,0 +1,107 @@
+{
+  "patientId": "priya",
+  "createdAt": "2026-12-27T12:40:01.282Z",
+  "model": "@cf/zai-org/glm-4.7-flash",
+  "steps": [
+    "Opening the record of Priya Nair",
+    "Reading problems, medicines, allergies, results and prevention",
+    "Reading 2 visit notes",
+    "Found in a note: positive pregnancy test",
+    "Checking 19 medical rules",
+    "The rules found 1 point that needs attention",
+    "Writing the preparation",
+    "Checking every statement against the record",
+    "Sending 1 statement back for a correction",
+    "Checking the corrected statements"
+  ],
+  "facts": [
+    {
+      "fact": "pregnant",
+      "source": "R14"
+    }
+  ],
+  "removed": [],
+  "brief": {
+    "summary": [
+      {
+        "id": "summary-1",
+        "text": "Priya Nair, 35, has hypertension and migraine.",
+        "sources": [
+          "R2",
+          "R3"
+        ]
+      },
+      {
+        "id": "summary-2",
+        "text": "Latest blood pressure 126/78 mmHg (well controlled).",
+        "sources": [
+          "R7"
+        ]
+      },
+      {
+        "id": "summary-3",
+        "text": "Takes lisinopril 20 mg daily and sumatriptan 50 mg as needed.",
+        "sources": [
+          "R4",
+          "R5"
+        ]
+      },
+      {
+        "id": "summary-4",
+        "text": "Flu vaccine given on October 20, 2026.",
+        "sources": [
+          "R11"
+        ]
+      }
+    ],
+    "changes": [
+      {
+        "id": "changes-1",
+        "text": "Pregnancy confirmed by home test on December 18, 2026.",
+        "sources": [
+          "R14"
+        ]
+      },
+      {
+        "id": "changes-2",
+        "text": "Appointment moved to Monday, January 4, 2027 at 10:20.",
+        "sources": [
+          "R14"
+        ]
+      }
+    ],
+    "attention": [
+      {
+        "id": "F1",
+        "rule": "pregnancy-ace-inhibitor",
+        "kind": "safety",
+        "title": "Lisinopril in pregnancy",
+        "text": "The phone call on December 21, 2026 mentions a pregnancy. Lisinopril can harm an unborn child, and the label says to stop as soon as a pregnancy is known: worth discussing an alternative.",
+        "sources": [
+          "R14",
+          "R4"
+        ],
+        "question": "Are you still taking lisinopril?",
+        "guideline": {
+          "name": "FDA label of Zestril (lisinopril), boxed warning",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=838c2d78-d2d8-4981-9ec9-e50ef9e1a5d8"
+        }
+      }
+    ],
+    "questions": [
+      {
+        "id": "questions-1",
+        "text": "Are you still taking lisinopril?",
+        "sources": [
+          "R14",
+          "R4"
+        ]
+      }
+    ],
+    "message": {
+      "id": "message",
+      "text": "Hello Priya, your appointment is on Monday, January 4 at 10:20. Please bring all medicines you are taking, including any from other clinics or without a prescription.",
+      "sources": []
+    }
+  }
+}

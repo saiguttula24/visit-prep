@@ -1,0 +1,1321 @@
+{
+  "resourceType": "Bundle",
+  "id": "james",
+  "meta": {
+    "security": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+        "code": "HTEST",
+        "display": "test health data"
+      }
+    ]
+  },
+  "type": "collection",
+  "entry": [
+    {
+      "fullUrl": "https://visitprep.example/fhir/Patient/james",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "james",
+        "name": [
+          {
+            "use": "official",
+            "text": "James Okafor",
+            "family": "Okafor",
+            "given": [
+              "James"
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1955-08-30"
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Appointment/james-appointment-2027-01-04",
+      "resource": {
+        "resourceType": "Appointment",
+        "id": "james-appointment-2027-01-04",
+        "status": "booked",
+        "reasonCode": [
+          {
+            "text": "Knee pain and tiredness"
+          }
+        ],
+        "start": "2027-01-04T09:40:00-05:00",
+        "end": "2027-01-04T10:20:00-05:00",
+        "participant": [
+          {
+            "actor": {
+              "reference": "Patient/james"
+            },
+            "status": "accepted"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Condition/james-atrial-fibrillation",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "james-atrial-fibrillation",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "confirmed",
+              "display": "Confirmed"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item",
+                "display": "Problem List Item"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10-cm",
+              "code": "I48.91",
+              "display": "Unspecified atrial fibrillation"
+            }
+          ],
+          "text": "Atrial fibrillation"
+        },
+        "subject": {
+          "reference": "Patient/james"
+        },
+        "onsetDateTime": "2021"
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Condition/james-chronic-kidney-disease",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "james-chronic-kidney-disease",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "confirmed",
+              "display": "Confirmed"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item",
+                "display": "Problem List Item"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10-cm",
+              "code": "N18.30",
+              "display": "Chronic kidney disease, stage 3 unspecified"
+            }
+          ],
+          "text": "Chronic kidney disease stage 3"
+        },
+        "subject": {
+          "reference": "Patient/james"
+        },
+        "onsetDateTime": "2023"
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Condition/james-hypertension",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "james-hypertension",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "confirmed",
+              "display": "Confirmed"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item",
+                "display": "Problem List Item"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10-cm",
+              "code": "I10",
+              "display": "Essential (primary) hypertension"
+            }
+          ],
+          "text": "Hypertension"
+        },
+        "subject": {
+          "reference": "Patient/james"
+        },
+        "onsetDateTime": "2010"
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Condition/james-knee-osteoarthritis",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "james-knee-osteoarthritis",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "confirmed",
+              "display": "Confirmed"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item",
+                "display": "Problem List Item"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10-cm",
+              "code": "M17.11",
+              "display": "Unilateral primary osteoarthritis, right knee"
+            }
+          ],
+          "text": "Osteoarthritis of the right knee"
+        },
+        "subject": {
+          "reference": "Patient/james"
+        },
+        "onsetDateTime": "2022"
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Observation/james-smoking-2026-07-15",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "james-smoking-2026-07-15",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "social-history",
+                "display": "Social History"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "72166-2",
+              "display": "Tobacco smoking status"
+            }
+          ],
+          "text": "Smoking"
+        },
+        "subject": {
+          "reference": "Patient/james"
+        },
+        "encounter": {
+          "reference": "Encounter/james-visit-2026-07-15"
+        },
+        "effectiveDateTime": "2026-07-15",
+        "valueCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "266919005",
+              "display": "Never smoked tobacco"
+            }
+          ],
+          "text": "Never smoked"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/AllergyIntolerance/james-no-known-allergies",
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "id": "james-no-known-allergies",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+              "code": "confirmed",
+              "display": "Confirmed"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "716186003",
+              "display": "No known allergy"
+            }
+          ],
+          "text": "No known allergies"
+        },
+        "patient": {
+          "reference": "Patient/james"
+        },
+        "recordedDate": "2026-07-15"
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/MedicationRequest/james-apixaban",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "james-apixaban",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "1364445",
+              "display": "apixaban 5 MG Oral Tablet"
+            }
+          ],
+          "text": "Apixaban 5 mg"
+        },
+        "subject": {
+          "reference": "Patient/james"
+        },
+        "authoredOn": "2021",
+        "dosageInstruction": [
+          {
+            "text": "twice a day",
+            "timing": {
+              "repeat": {
+                "frequency": 2,
+                "period": 1,
+                "periodUnit": "d"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/MedicationRequest/james-metoprolol",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "james-metoprolol",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "866436",
+              "display": "24 HR metoprolol succinate 50 MG Extended Release Oral Tablet"
+            }
+          ],
+          "text": "Metoprolol succinate 50 mg"
+        },
+        "subject": {
+          "reference": "Patient/james"
+        },
+        "authoredOn": "2021",
+        "dosageInstruction": [
+          {
+            "text": "once a day",
+            "timing": {
+              "repeat": {
+                "frequency": 1,
+                "period": 1,
+                "periodUnit": "d"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/MedicationRequest/james-losartan",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "james-losartan",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "979492",
+              "display": "losartan potassium 50 MG Oral Tablet"
+            }
+          ],
+          "text": "Losartan 50 mg"
+        },
+        "subject": {
+          "reference": "Patient/james"
+        },
+        "authoredOn": "2010",
+        "dosageInstruction": [
+          {
+            "text": "once a day",
+            "timing": {
+              "repeat": {
+                "frequency": 1,
+                "period": 1,
+                "periodUnit": "d"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Observation/james-egfr-2025-07-22",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "james-egfr-2025-07-22",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "98979-8",
+              "display": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI 2021)/1.73 sq M"
+            }
+          ],
+          "text": "eGFR"
+        },
+        "subject": {
+          "reference": "Patient/james"
+        },
+        "effectiveDateTime": "2025-07-22",
+        "valueQuantity": {
+          "value": 52,
+          "unit": "mL/min/1.73 m²",
+          "system": "http://unitsofmeasure.org",
+          "code": "mL/min/{1.73_m2}"
+        },
+        "interpretation": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation",
+                "code": "L",
+                "display": "Low"
+              }
+            ]
+          }
+        ],
+        "referenceRange": [
+          {
+            "low": {
+              "value": 60,
+              "unit": "mL/min/1.73 m²",
+              "system": "http://unitsofmeasure.org",
+              "code": "mL/min/{1.73_m2}"
+            },
+            "text": "above 60"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Observation/james-egfr-2026-01-20",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "james-egfr-2026-01-20",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "98979-8",
+              "display": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI 2021)/1.73 sq M"
+            }
+          ],
+          "text": "eGFR"
+        },
+        "subject": {
+          "reference": "Patient/james"
+        },
+        "effectiveDateTime": "2026-01-20",
+        "valueQuantity": {
+          "value": 46,
+          "unit": "mL/min/1.73 m²",
+          "system": "http://unitsofmeasure.org",
+          "code": "mL/min/{1.73_m2}"
+        },
+        "interpretation": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation",
+                "code": "L",
+                "display": "Low"
+              }
+            ]
+          }
+        ],
+        "referenceRange": [
+          {
+            "low": {
+              "value": 60,
+              "unit": "mL/min/1.73 m²",
+              "system": "http://unitsofmeasure.org",
+              "code": "mL/min/{1.73_m2}"
+            },
+            "text": "above 60"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Observation/james-egfr-2026-07-15",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "james-egfr-2026-07-15",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "98979-8",
+              "display": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI 2021)/1.73 sq M"
+            }
+          ],
+          "text": "eGFR"
+        },
+        "subject": {
+          "reference": "Patient/james"
+        },
+        "encounter": {
+          "reference": "Encounter/james-visit-2026-07-15"
+        },
+        "effectiveDateTime": "2026-07-15",
+        "valueQuantity": {
+          "value": 39,
+          "unit": "mL/min/1.73 m²",
+          "system": "http://unitsofmeasure.org",
+          "code": "mL/min/{1.73_m2}"
+        },
+        "interpretation": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation",
+                "code": "L",
+                "display": "Low"
+              }
+            ]
+          }
+        ],
+        "referenceRange": [
+          {
+            "low": {
+              "value": 60,
+              "unit": "mL/min/1.73 m²",
+              "system": "http://unitsofmeasure.org",
+              "code": "mL/min/{1.73_m2}"
+            },
+            "text": "above 60"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Observation/james-hemoglobin-2025-07-22",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "james-hemoglobin-2025-07-22",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "718-7",
+              "display": "Hemoglobin [Mass/volume] in Blood"
+            }
+          ],
+          "text": "Hemoglobin"
+        },
+        "subject": {
+          "reference": "Patient/james"
+        },
+        "effectiveDateTime": "2025-07-22",
+        "valueQuantity": {
+          "value": 13.9,
+          "unit": "g/dL",
+          "system": "http://unitsofmeasure.org",
+          "code": "g/dL"
+        },
+        "referenceRange": [
+          {
+            "low": {
+              "value": 13.5,
+              "unit": "g/dL",
+              "system": "http://unitsofmeasure.org",
+              "code": "g/dL"
+            },
+            "high": {
+              "value": 17.5,
+              "unit": "g/dL",
+              "system": "http://unitsofmeasure.org",
+              "code": "g/dL"
+            },
+            "text": "13.5 to 17.5"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Observation/james-hemoglobin-2026-01-20",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "james-hemoglobin-2026-01-20",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "718-7",
+              "display": "Hemoglobin [Mass/volume] in Blood"
+            }
+          ],
+          "text": "Hemoglobin"
+        },
+        "subject": {
+          "reference": "Patient/james"
+        },
+        "effectiveDateTime": "2026-01-20",
+        "valueQuantity": {
+          "value": 13.4,
+          "unit": "g/dL",
+          "system": "http://unitsofmeasure.org",
+          "code": "g/dL"
+        },
+        "interpretation": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation",
+                "code": "L",
+                "display": "Low"
+              }
+            ]
+          }
+        ],
+        "referenceRange": [
+          {
+            "low": {
+              "value": 13.5,
+              "unit": "g/dL",
+              "system": "http://unitsofmeasure.org",
+              "code": "g/dL"
+            },
+            "high": {
+              "value": 17.5,
+              "unit": "g/dL",
+              "system": "http://unitsofmeasure.org",
+              "code": "g/dL"
+            },
+            "text": "13.5 to 17.5"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Observation/james-hemoglobin-2026-07-15",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "james-hemoglobin-2026-07-15",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "718-7",
+              "display": "Hemoglobin [Mass/volume] in Blood"
+            }
+          ],
+          "text": "Hemoglobin"
+        },
+        "subject": {
+          "reference": "Patient/james"
+        },
+        "encounter": {
+          "reference": "Encounter/james-visit-2026-07-15"
+        },
+        "effectiveDateTime": "2026-07-15",
+        "valueQuantity": {
+          "value": 12.1,
+          "unit": "g/dL",
+          "system": "http://unitsofmeasure.org",
+          "code": "g/dL"
+        },
+        "interpretation": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation",
+                "code": "L",
+                "display": "Low"
+              }
+            ]
+          }
+        ],
+        "referenceRange": [
+          {
+            "low": {
+              "value": 13.5,
+              "unit": "g/dL",
+              "system": "http://unitsofmeasure.org",
+              "code": "g/dL"
+            },
+            "high": {
+              "value": 17.5,
+              "unit": "g/dL",
+              "system": "http://unitsofmeasure.org",
+              "code": "g/dL"
+            },
+            "text": "13.5 to 17.5"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Observation/james-potassium-2026-01-20",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "james-potassium-2026-01-20",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "2823-3",
+              "display": "Potassium [Moles/volume] in Serum or Plasma"
+            }
+          ],
+          "text": "Potassium"
+        },
+        "subject": {
+          "reference": "Patient/james"
+        },
+        "effectiveDateTime": "2026-01-20",
+        "valueQuantity": {
+          "value": 4.6,
+          "unit": "mmol/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "mmol/L"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Observation/james-potassium-2026-07-15",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "james-potassium-2026-07-15",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "2823-3",
+              "display": "Potassium [Moles/volume] in Serum or Plasma"
+            }
+          ],
+          "text": "Potassium"
+        },
+        "subject": {
+          "reference": "Patient/james"
+        },
+        "encounter": {
+          "reference": "Encounter/james-visit-2026-07-15"
+        },
+        "effectiveDateTime": "2026-07-15",
+        "valueQuantity": {
+          "value": 4.9,
+          "unit": "mmol/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "mmol/L"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Observation/james-blood-pressure-2026-01-20",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "james-blood-pressure-2026-01-20",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "85354-9",
+              "display": "Blood pressure panel with all children optional"
+            }
+          ],
+          "text": "Blood pressure"
+        },
+        "subject": {
+          "reference": "Patient/james"
+        },
+        "effectiveDateTime": "2026-01-20",
+        "component": [
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "8480-6",
+                  "display": "Systolic blood pressure"
+                }
+              ],
+              "text": "Upper number"
+            },
+            "valueQuantity": {
+              "value": 136,
+              "unit": "mmHg",
+              "system": "http://unitsofmeasure.org",
+              "code": "mm[Hg]"
+            }
+          },
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "8462-4",
+                  "display": "Diastolic blood pressure"
+                }
+              ],
+              "text": "Lower number"
+            },
+            "valueQuantity": {
+              "value": 80,
+              "unit": "mmHg",
+              "system": "http://unitsofmeasure.org",
+              "code": "mm[Hg]"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Observation/james-blood-pressure-2026-07-15",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "james-blood-pressure-2026-07-15",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "85354-9",
+              "display": "Blood pressure panel with all children optional"
+            }
+          ],
+          "text": "Blood pressure"
+        },
+        "subject": {
+          "reference": "Patient/james"
+        },
+        "encounter": {
+          "reference": "Encounter/james-visit-2026-07-15"
+        },
+        "effectiveDateTime": "2026-07-15",
+        "component": [
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "8480-6",
+                  "display": "Systolic blood pressure"
+                }
+              ],
+              "text": "Upper number"
+            },
+            "valueQuantity": {
+              "value": 138,
+              "unit": "mmHg",
+              "system": "http://unitsofmeasure.org",
+              "code": "mm[Hg]"
+            }
+          },
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "8462-4",
+                  "display": "Diastolic blood pressure"
+                }
+              ],
+              "text": "Lower number"
+            },
+            "valueQuantity": {
+              "value": 78,
+              "unit": "mmHg",
+              "system": "http://unitsofmeasure.org",
+              "code": "mm[Hg]"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Procedure/james-colonoscopy-2019-06-11",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "james-colonoscopy-2019-06-11",
+        "status": "completed",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "73761001",
+              "display": "Colonoscopy"
+            }
+          ],
+          "text": "Colonoscopy"
+        },
+        "subject": {
+          "reference": "Patient/james"
+        },
+        "performedDateTime": "2019-06-11",
+        "outcome": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "17621005",
+              "display": "Normal"
+            }
+          ],
+          "text": "Normal"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Immunization/james-flu-vaccine-2026-10-12",
+      "resource": {
+        "resourceType": "Immunization",
+        "id": "james-flu-vaccine-2026-10-12",
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/cvx",
+              "code": "88",
+              "display": "influenza, unspecified formulation"
+            }
+          ],
+          "text": "Flu vaccine"
+        },
+        "patient": {
+          "reference": "Patient/james"
+        },
+        "occurrenceDateTime": "2026-10-12"
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Immunization/james-pneumococcal-vaccine-2023-10-04",
+      "resource": {
+        "resourceType": "Immunization",
+        "id": "james-pneumococcal-vaccine-2023-10-04",
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/cvx",
+              "code": "216",
+              "display": "Pneumococcal conjugate PCV20, polysaccharide CRM197 conjugate, adjuvant, PF"
+            }
+          ],
+          "text": "Pneumococcal vaccine (PCV20)"
+        },
+        "patient": {
+          "reference": "Patient/james"
+        },
+        "occurrenceDateTime": "2023-10-04"
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Immunization/james-shingles-vaccine-2022-03-18",
+      "resource": {
+        "resourceType": "Immunization",
+        "id": "james-shingles-vaccine-2022-03-18",
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/cvx",
+              "code": "187",
+              "display": "zoster recombinant"
+            }
+          ],
+          "text": "Shingles vaccine"
+        },
+        "patient": {
+          "reference": "Patient/james"
+        },
+        "occurrenceDateTime": "2022-03-18",
+        "protocolApplied": [
+          {
+            "doseNumberPositiveInt": 2
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Immunization/james-tetanus-vaccine-2019-09-25",
+      "resource": {
+        "resourceType": "Immunization",
+        "id": "james-tetanus-vaccine-2019-09-25",
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/cvx",
+              "code": "139",
+              "display": "Td(adult) unspecified formulation"
+            }
+          ],
+          "text": "Tetanus vaccine"
+        },
+        "patient": {
+          "reference": "Patient/james"
+        },
+        "occurrenceDateTime": "2019-09-25"
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Encounter/james-visit-2026-07-15",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "james-visit-2026-07-15",
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "type": [
+          {
+            "text": "Visit"
+          }
+        ],
+        "subject": {
+          "reference": "Patient/james"
+        },
+        "reasonCode": [
+          {
+            "text": "Kidney function follow-up"
+          }
+        ],
+        "period": {
+          "start": "2026-07-15",
+          "end": "2026-07-15"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/DocumentReference/james-note-2026-07-15",
+      "resource": {
+        "resourceType": "DocumentReference",
+        "id": "james-note-2026-07-15",
+        "status": "current",
+        "type": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "11506-3",
+              "display": "Progress Note"
+            }
+          ],
+          "text": "Visit note"
+        },
+        "subject": {
+          "reference": "Patient/james"
+        },
+        "description": "Kidney function down again, repeat tests in 3 months",
+        "content": [
+          {
+            "attachment": {
+              "contentType": "text/plain",
+              "language": "en-US",
+              "data": "Rm9sbG93LXVwIGZvciBjaHJvbmljIGtpZG5leSBkaXNlYXNlLiBLaWRuZXkgZnVuY3Rpb24gaXMgZG93biBhZ2FpbjogZUdGUiBpcyAzOSwgaXQgd2FzIDQ2IGluIEphbnVhcnkuIFRvbGQgaGltIHRvIGF2b2lkIGlidXByb2ZlbiBhbmQgc2ltaWxhciBwYWlua2lsbGVycy4gUGxhbjogcmVwZWF0IGtpZG5leSB0ZXN0cyBhbmQgYmxvb2QgY291bnQgaW4gMyBtb250aHMu",
+              "title": "Visit note",
+              "creation": "2026-07-15"
+            }
+          }
+        ],
+        "context": {
+          "encounter": [
+            {
+              "reference": "Encounter/james-visit-2026-07-15"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Communication/james-phone-call-2026-12-29",
+      "resource": {
+        "resourceType": "Communication",
+        "id": "james-phone-call-2026-12-29",
+        "status": "completed",
+        "medium": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v3-ParticipationMode",
+                "code": "PHONE",
+                "display": "telephone"
+              }
+            ],
+            "text": "Phone"
+          }
+        ],
+        "subject": {
+          "reference": "Patient/james"
+        },
+        "topic": {
+          "text": "Confirmed the appointment"
+        },
+        "sent": "2026-12-29",
+        "sender": {
+          "reference": "Patient/james"
+        },
+        "payload": [
+          {
+            "contentString": "Patient called to confirm the appointment on January 4. He says he has been more tired than usual for two weeks. He would also like to talk about his knee."
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/DocumentReference/james-letter-2026-12-19",
+      "resource": {
+        "resourceType": "DocumentReference",
+        "id": "james-letter-2026-12-19",
+        "status": "current",
+        "type": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "51852-2",
+              "display": "Letter"
+            }
+          ],
+          "text": "Letter"
+        },
+        "subject": {
+          "reference": "Patient/james"
+        },
+        "author": [
+          {
+            "display": "Urgent care clinic"
+          }
+        ],
+        "description": "Right knee pain after gardening",
+        "content": [
+          {
+            "attachment": {
+              "contentType": "text/plain",
+              "language": "en-US",
+              "data": "RGVhciBjb2xsZWFndWUsCgpKYW1lcyBPa2Fmb3IsIGJvcm4gQXVndXN0IDMwLCAxOTU1LCBjYW1lIHRvIG91ciB1cmdlbnQgY2FyZSBjbGluaWMgdG9kYXkgd2l0aCBwYWluIGluIGhpcyByaWdodCBrbmVlIGFmdGVyIGdhcmRlbmluZy4gQW4gWC1yYXkgc2hvd2VkIG5vIGZyYWN0dXJlLiBXZSBwcmVzY3JpYmVkIGlidXByb2ZlbiA2MDAgbWcgdGhyZWUgdGltZXMgYSBkYXkgZm9yIHRocmVlIHdlZWtzLgoKV2UgZGlkIG5vdCBoYXZlIGhpcyBtZWRpY2luZSBsaXN0LCBzbyBwbGVhc2UgZ28gb3ZlciB0aGUgcHJlc2NyaXB0aW9uIHdpdGggaGltLgoKVXJnZW50IGNhcmUgY2xpbmlj",
+              "title": "Letter from an urgent care clinic",
+              "creation": "2026-12-19"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

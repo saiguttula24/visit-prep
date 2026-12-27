@@ -1,0 +1,32 @@
+<header class="top">
+  <p class="brand">Visit<span>Prep</span></p>
+  <p class="day">Monday, January 4, 2027</p>
+  <p class="made-up">Made-up patients, not for medical use</p>
+  <button type="button" class="quiet" (click)="about.open()">How it works</button>
+</header>
+
+@if (store.problem()) {
+  <main class="broken"><h1>The clinic is closed for a moment</h1><p>{{ store.problem() }}</p><button type="button" class="main" (click)="reload()">Try again</button></main>
+} @else {
+  <nav class="schedule" aria-label="Today's visits">
+    @for (patient of store.patients(); track patient.id) {
+      <a [href]="'#' + patient.id" [attr.aria-current]="patient.id === store.selected() ? 'page' : null">
+        <time>{{ patient.time }}</time>
+        <strong>{{ patient.name }}</strong>
+        <span>{{ patient.reason }}</span>
+      </a>
+    }
+  </nav>
+
+  <div class="switch" role="group" aria-label="Which sheet to show">
+    <button type="button" [attr.aria-pressed]="store.view() === 'brief'" (click)="store.view.set('brief')">Brief</button>
+    <button type="button" [attr.aria-pressed]="store.view() === 'record'" (click)="store.view.set('record')">Record</button>
+  </div>
+
+  <main class="folder" [attr.data-view]="store.view()">
+    <app-record-pane />
+    <app-brief-pane />
+  </main>
+  <app-source-links />
+}
+<app-about #about />

@@ -1,0 +1,537 @@
+{
+  "resourceType": "Bundle",
+  "id": "daniel",
+  "meta": {
+    "security": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+        "code": "HTEST",
+        "display": "test health data"
+      }
+    ]
+  },
+  "type": "collection",
+  "entry": [
+    {
+      "fullUrl": "https://visitprep.example/fhir/Patient/daniel",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "daniel",
+        "name": [
+          {
+            "use": "official",
+            "text": "Daniel Weiss",
+            "family": "Weiss",
+            "given": [
+              "Daniel"
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1997-10-05"
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Appointment/daniel-appointment-2027-01-04",
+      "resource": {
+        "resourceType": "Appointment",
+        "id": "daniel-appointment-2027-01-04",
+        "status": "booked",
+        "reasonCode": [
+          {
+            "text": "Sports physical"
+          }
+        ],
+        "start": "2027-01-04T12:20:00-05:00",
+        "end": "2027-01-04T13:00:00-05:00",
+        "participant": [
+          {
+            "actor": {
+              "reference": "Patient/daniel"
+            },
+            "status": "accepted"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Condition/daniel-ankle-sprain",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "daniel-ankle-sprain",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "resolved",
+              "display": "Resolved"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "confirmed",
+              "display": "Confirmed"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item",
+                "display": "Problem List Item"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10-cm",
+              "code": "S93.409A",
+              "display": "Sprain of unspecified ligament of unspecified ankle, initial encounter"
+            }
+          ],
+          "text": "Ankle sprain"
+        },
+        "subject": {
+          "reference": "Patient/daniel"
+        },
+        "onsetDateTime": "2022",
+        "abatementDateTime": "2022"
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Observation/daniel-smoking-2025-11-11",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "daniel-smoking-2025-11-11",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "social-history",
+                "display": "Social History"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "72166-2",
+              "display": "Tobacco smoking status"
+            }
+          ],
+          "text": "Smoking"
+        },
+        "subject": {
+          "reference": "Patient/daniel"
+        },
+        "encounter": {
+          "reference": "Encounter/daniel-visit-2025-11-11"
+        },
+        "effectiveDateTime": "2025-11-11",
+        "valueCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "266919005",
+              "display": "Never smoked tobacco"
+            }
+          ],
+          "text": "Never smoked"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/AllergyIntolerance/daniel-no-known-allergies",
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "id": "daniel-no-known-allergies",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+              "code": "confirmed",
+              "display": "Confirmed"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "716186003",
+              "display": "No known allergy"
+            }
+          ],
+          "text": "No known allergies"
+        },
+        "patient": {
+          "reference": "Patient/daniel"
+        },
+        "recordedDate": "2025-11-11"
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Observation/daniel-blood-pressure-2025-11-11",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "daniel-blood-pressure-2025-11-11",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "85354-9",
+              "display": "Blood pressure panel with all children optional"
+            }
+          ],
+          "text": "Blood pressure"
+        },
+        "subject": {
+          "reference": "Patient/daniel"
+        },
+        "encounter": {
+          "reference": "Encounter/daniel-visit-2025-11-11"
+        },
+        "effectiveDateTime": "2025-11-11",
+        "component": [
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "8480-6",
+                  "display": "Systolic blood pressure"
+                }
+              ],
+              "text": "Upper number"
+            },
+            "valueQuantity": {
+              "value": 118,
+              "unit": "mmHg",
+              "system": "http://unitsofmeasure.org",
+              "code": "mm[Hg]"
+            }
+          },
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "8462-4",
+                  "display": "Diastolic blood pressure"
+                }
+              ],
+              "text": "Lower number"
+            },
+            "valueQuantity": {
+              "value": 74,
+              "unit": "mmHg",
+              "system": "http://unitsofmeasure.org",
+              "code": "mm[Hg]"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Observation/daniel-heart-rate-2025-11-11",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "daniel-heart-rate-2025-11-11",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "8867-4",
+              "display": "Heart rate"
+            }
+          ],
+          "text": "Heart rate"
+        },
+        "subject": {
+          "reference": "Patient/daniel"
+        },
+        "encounter": {
+          "reference": "Encounter/daniel-visit-2025-11-11"
+        },
+        "effectiveDateTime": "2025-11-11",
+        "valueQuantity": {
+          "value": 58,
+          "unit": "beats per minute",
+          "system": "http://unitsofmeasure.org",
+          "code": "/min"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Immunization/daniel-flu-vaccine-2026-10-22",
+      "resource": {
+        "resourceType": "Immunization",
+        "id": "daniel-flu-vaccine-2026-10-22",
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/cvx",
+              "code": "88",
+              "display": "influenza, unspecified formulation"
+            }
+          ],
+          "text": "Flu vaccine"
+        },
+        "patient": {
+          "reference": "Patient/daniel"
+        },
+        "occurrenceDateTime": "2026-10-22"
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Immunization/daniel-tetanus-vaccine-2021-08-17",
+      "resource": {
+        "resourceType": "Immunization",
+        "id": "daniel-tetanus-vaccine-2021-08-17",
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/cvx",
+              "code": "139",
+              "display": "Td(adult) unspecified formulation"
+            }
+          ],
+          "text": "Tetanus vaccine"
+        },
+        "patient": {
+          "reference": "Patient/daniel"
+        },
+        "occurrenceDateTime": "2021-08-17"
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Immunization/daniel-hpv-vaccine-2016-04-12",
+      "resource": {
+        "resourceType": "Immunization",
+        "id": "daniel-hpv-vaccine-2016-04-12",
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/cvx",
+              "code": "137",
+              "display": "HPV, unspecified formulation"
+            }
+          ],
+          "text": "HPV vaccine"
+        },
+        "patient": {
+          "reference": "Patient/daniel"
+        },
+        "occurrenceDateTime": "2016-04-12",
+        "protocolApplied": [
+          {
+            "doseNumberPositiveInt": 3
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Observation/daniel-hepatitis-c-test-2024-01-16",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "daniel-hepatitis-c-test-2024-01-16",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "13955-0",
+              "display": "Hepatitis C virus Ab [Presence] in Serum or Plasma by Immunoassay"
+            }
+          ],
+          "text": "Hepatitis C test"
+        },
+        "subject": {
+          "reference": "Patient/daniel"
+        },
+        "effectiveDateTime": "2024-01-16",
+        "valueCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "260385009",
+              "display": "Negative"
+            }
+          ],
+          "text": "Negative"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Observation/daniel-hiv-test-2024-01-16",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "daniel-hiv-test-2024-01-16",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "56888-1",
+              "display": "HIV 1+2 Ab+HIV1 p24 Ag [Presence] in Serum or Plasma by Immunoassay"
+            }
+          ],
+          "text": "HIV test"
+        },
+        "subject": {
+          "reference": "Patient/daniel"
+        },
+        "effectiveDateTime": "2024-01-16",
+        "valueCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "260385009",
+              "display": "Negative"
+            }
+          ],
+          "text": "Negative"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/Encounter/daniel-visit-2025-11-11",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "daniel-visit-2025-11-11",
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "type": [
+          {
+            "text": "Visit"
+          }
+        ],
+        "subject": {
+          "reference": "Patient/daniel"
+        },
+        "reasonCode": [
+          {
+            "text": "Yearly check-up"
+          }
+        ],
+        "period": {
+          "start": "2025-11-11",
+          "end": "2025-11-11"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://visitprep.example/fhir/DocumentReference/daniel-note-2025-11-11",
+      "resource": {
+        "resourceType": "DocumentReference",
+        "id": "daniel-note-2025-11-11",
+        "status": "current",
+        "type": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "11506-3",
+              "display": "Progress Note"
+            }
+          ],
+          "text": "Visit note"
+        },
+        "subject": {
+          "reference": "Patient/daniel"
+        },
+        "description": "Yearly check-up, no complaints",
+        "content": [
+          {
+            "attachment": {
+              "contentType": "text/plain",
+              "language": "en-US",
+              "data": "WWVhcmx5IGNoZWNrLXVwLiBIZSBoYXMgbm8gY29tcGxhaW50cy4gSGUgcnVucyB0aHJlZSB0aW1lcyBhIHdlZWsu",
+              "title": "Visit note",
+              "creation": "2025-11-11"
+            }
+          }
+        ],
+        "context": {
+          "encounter": [
+            {
+              "reference": "Encounter/daniel-visit-2025-11-11"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

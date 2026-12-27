@@ -1,0 +1,21 @@
+<dialog #dialog class="about" aria-labelledby="about-title" (click)="closeOutside($event)">
+  <div class="about-inner">
+    <header><h2 id="about-title">How VisitPrep works</h2><button type="button" class="quiet" (click)="close()">Close</button></header>
+    <p class="big">The AI reads and writes. Plain code decides what must not be missed, and a person decides what gets saved.</p>
+    <ol class="flow">
+      <li><strong>Read.</strong> The agent reads the record, including phone notes and letters. Facts that only free text mentions, such as a pregnancy, go to the rules. A keyword search catches what the AI misses.</li>
+      <li><strong>Check.</strong> {{ store.rules().length }} medical rules, written in code and listed below, look for risks and overdue checks and suggest what to ask. The AI cannot switch them off.</li>
+      <li><strong>Write.</strong> The agent writes the brief and names the source of every statement.</li>
+      <li><strong>Prove.</strong> Code compares every statement with its source: dates, numbers and medicines have to match. What does not match is sent back once, then left out.</li>
+      <li><strong>Approve.</strong> Nothing reaches the chart until you approve it, line by line.</li>
+    </ol>
+    <p>All six patients are made up, and so are their records. VisitPrep is a demo of how such an agent can be built. It is not a medical product, so never enter details of a real patient.</p>
+
+    <h3>The rules</h3>
+    <ul class="rules">
+      @for (rule of store.rules(); track rule.id) {
+        <li><strong>{{ rule.title }}</strong> {{ rule.checks }} @if (rule.guideline; as guideline) { <a [href]="guideline.url" target="_blank" rel="noopener">{{ guideline.name }}</a> }</li>
+      }
+    </ul>
+  </div>
+</dialog>

@@ -1,0 +1,39 @@
+<button type="button" class="tick" role="checkbox" [attr.aria-checked]="line().decision === 'approved'" [attr.aria-label]="'Approve: ' + line().text" [disabled]="isLocked() || line().decision === 'removed'" (click)="toggle()">
+  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.8 3.8L15.8 6.5" /></svg>
+</button>
+
+<div class="words">
+  @if (line().finding; as finding) {
+    <p class="kind">{{ kind() }}</p>
+    <h3>{{ finding.title }}</h3>
+  }
+  @if (isEditing()) {
+    <textarea #editor [value]="line().text" [rows]="line().group === 'message' ? 7 : 3" aria-label="Edit this line" (keydown.escape)="isEditing.set(false)"></textarea>
+    <p class="edit-actions">
+      <button type="button" class="small strong" (click)="finish(editor.value)">Approve this text</button>
+      <button type="button" class="small" (click)="isEditing.set(false)">Cancel</button>
+    </p>
+  } @else {
+    <p class="text">{{ text() }}</p>
+  }
+  <p class="sources">
+    @for (source of sources(); track source.id) {
+      <button type="button" class="source" [attr.aria-label]="source.label" (click)="store.showSource(line(), source.id)">{{ source.name }}</button>
+    }
+    @if (sources().length === 0 && line().group !== 'message') { <span>Nothing in the record</span> }
+    @if (line().finding?.guideline; as guideline) {
+      <a [href]="guideline.url" target="_blank" rel="noopener">{{ guideline.name }}</a>
+    }
+  </p>
+</div>
+
+@if (!isLocked() && !isEditing()) {
+  <div class="tools">
+    @if (line().decision === 'removed') {
+      <button type="button" class="small" (click)="store.decide(line().key, 'open')">Put back</button>
+    } @else {
+      <button type="button" class="small" (click)="edit()">Edit</button>
+      <button type="button" class="small" (click)="store.decide(line().key, 'removed')">Remove</button>
+    }
+  </div>
+}
