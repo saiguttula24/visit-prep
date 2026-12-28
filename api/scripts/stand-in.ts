@@ -125,7 +125,7 @@ export function createStandIn(mode: Mode = 'right', delay = 0): Server {
       for await (const part of request) text += part;
       const { messages } = JSON.parse(text) as { messages: ChatMessage[] };
       await new Promise((resolve) => setTimeout(resolve, delay));
-      if (mode === 'used-up') return send(429, { errors: [{ code: 3036, message: 'You have used up your daily free allocation' }] });
+      if (mode === 'used-up') return send(429, { errors: [{ code: 4006, message: 'You have used up your daily free allocation' }] });
 
       const { name, args } = answer(messages, mode);
       const call = { id: `call_${messages.length}`, type: 'function', function: { name, arguments: JSON.stringify(args) } };

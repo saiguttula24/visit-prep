@@ -467,11 +467,13 @@ describe('the connection to the AI', () => {
     assert.equal(received.length, 2);
   });
 
-  test('knows when the free amount is gone, and does not ask the second model then', async () => {
-    answers = [{ status: 429, body: { errors: [{ code: 3036, message: 'You have used up your daily free allocation' }] } }];
-    await assert.rejects(createModel()(messages, []), FreeUsageUsedUp);
-    assert.equal(received.length, 1);
-  });
+  for (const code of [3036, 4006]) {
+    test(`knows when the free amount is gone, and does not ask the second model then (code ${code})`, async () => {
+      answers = [{ status: 429, body: { errors: [{ code, message: 'You have used up your daily free allocation' }] } }];
+      await assert.rejects(createModel()(messages, []), FreeUsageUsedUp);
+      assert.equal(received.length, 1);
+    });
+  }
 
   test('AI_MODEL is the only model, and a wrong request is not repeated', async () => {
     process.env.AI_MODEL = 'my-model';
