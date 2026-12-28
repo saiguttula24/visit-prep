@@ -371,7 +371,7 @@ describe('storage', () => {
 describe('the connection to the AI', () => {
   const settings = ['AI_API_URL', 'AI_MODEL', 'CLOUDFLARE_ACCOUNT_ID', 'CLOUDFLARE_API_TOKEN'];
   const saved = Object.fromEntries(settings.map((name) => [name, process.env[name]]));
-  let server: Server, answers: { status: number; body: unknown; delay?: number }[], received: { url?: string; token?: string; gateway?: unknown; body: { model: string; tools: object[] } }[];
+  let server: Server, answers: { status: number; body: unknown; delay?: number }[], received: { url?: string; token?: string; gateway?: unknown; price?: unknown; body: { model: string; tools: object[] } }[];
   const messages: ChatMessage[] = [{ role: 'user', content: 'Hello' }];
 
   before(async () => {
@@ -379,7 +379,7 @@ describe('the connection to the AI', () => {
       let text = '';
       request.on('data', (part) => (text += part));
       request.on('end', () => {
-        received.push({ url: request.url, token: request.headers.authorization, gateway: request.headers['cf-aig-gateway-id'], body: JSON.parse(text) });
+        received.push({ url: request.url, token: request.headers.authorization, gateway: request.headers['cf-aig-gateway-id'], price: request.headers['cf-aig-custom-cost'], body: JSON.parse(text) });
         const { status, body, delay = 0 } = answers.shift() ?? { status: 500, body: {} };
         setTimeout(() => response.writeHead(status, { 'Content-Type': 'application/json' }).end(JSON.stringify(body)), delay);
       });
@@ -464,7 +464,7 @@ describe('the connection to the AI', () => {
     });
   });
 
-  test('asks through a gateway if one is set', async () => {
+  test('asks through a gateway if one is set, which also hears the price', async () => {
     const good = { status: 200, body: { choices: [{ message: { content: 'Hi' } }] } };
     answers = [good, good];
     await createModel()(messages, []);
@@ -475,6 +475,9 @@ describe('the connection to the AI', () => {
       delete process.env.CLOUDFLARE_GATEWAY;
     }
     assert.deepEqual(received.map(({ gateway }) => gateway), [undefined, 'my-gateway']);
+    assert.equal(received[0]?.price, undefined);
+    const price = JSON.parse(String(received[1]?.price)) as Record<string, number>;
+    assert.deepEqual([price.per_token_in, price.per_token_out].map((dollars) => (dollars! * 1e6).toFixed(4)), ['0.0605', '0.4004']);
   });
 
   test('tries an overloaded model twice', async () => {

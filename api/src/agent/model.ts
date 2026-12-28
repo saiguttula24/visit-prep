@@ -50,6 +50,12 @@ const UNITS: Record<string, [input: number, output: number]> = {
 // A model that is not in the list counts as an expensive one, so the daily limit still holds.
 const UNKNOWN_UNITS: [input: number, output: number] = [40000, 120000];
 
+/** In dollars for a token: 1,000 units cost 0.011. The gateway does not know the price of every model, and would leave such a model out of its limit. */
+function writePrice(model: string): string {
+  const [input, output] = UNITS[model] ?? UNKNOWN_UNITS;
+  return JSON.stringify({ per_token_in: (input * 0.011) / 1e9, per_token_out: (output * 0.011) / 1e9 });
+}
+
 function countUnits(model: string, inputTokens: number, outputTokens: number): number {
   const [input, output] = UNITS[model] ?? UNKNOWN_UNITS;
   return (inputTokens * input + outputTokens * output) / 1e6;
@@ -143,7 +149,7 @@ async function askOne(model: string, messages: ChatMessage[], tools: ToolDefinit
     try {
       response = await fetch(`${getApiUrl()}/chat/completions`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', ...(token && { Authorization: `Bearer ${token}` }), ...(gateway && { 'cf-aig-gateway-id': gateway }) },
+        headers: { 'Content-Type': 'application/json', ...(token && { Authorization: `Bearer ${token}` }), ...(gateway && { 'cf-aig-gateway-id': gateway, 'cf-aig-custom-cost': writePrice(model) }) },
         body,
         signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
       });
