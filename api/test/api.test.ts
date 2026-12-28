@@ -371,7 +371,7 @@ describe('storage', () => {
 describe('the connection to the AI', () => {
   const settings = ['AI_API_URL', 'AI_MODEL', 'CLOUDFLARE_ACCOUNT_ID', 'CLOUDFLARE_API_TOKEN'];
   const saved = Object.fromEntries(settings.map((name) => [name, process.env[name]]));
-  let server: Server, answers: { status: number; body: unknown; delay?: number }[], received: { url?: string; token?: string; body: { model: string; tools: object[] } }[];
+  let server: Server, answers: { status: number; body: unknown; delay?: number }[], received: { url?: string; token?: string; gateway?: unknown; body: { model: string; tools: object[] } }[];
   const messages: ChatMessage[] = [{ role: 'user', content: 'Hello' }];
 
   before(async () => {
@@ -379,7 +379,7 @@ describe('the connection to the AI', () => {
       let text = '';
       request.on('data', (part) => (text += part));
       request.on('end', () => {
-        received.push({ url: request.url, token: request.headers.authorization, body: JSON.parse(text) });
+        received.push({ url: request.url, token: request.headers.authorization, gateway: request.headers['cf-aig-gateway-id'], body: JSON.parse(text) });
         const { status, body, delay = 0 } = answers.shift() ?? { status: 500, body: {} };
         setTimeout(() => response.writeHead(status, { 'Content-Type': 'application/json' }).end(JSON.stringify(body)), delay);
       });
@@ -464,13 +464,26 @@ describe('the connection to the AI', () => {
     });
   });
 
+  test('asks through a gateway if one is set', async () => {
+    const good = { status: 200, body: { choices: [{ message: { content: 'Hi' } }] } };
+    answers = [good, good];
+    await createModel()(messages, []);
+    process.env.CLOUDFLARE_GATEWAY = 'my-gateway';
+    try {
+      await createModel()(messages, []);
+    } finally {
+      delete process.env.CLOUDFLARE_GATEWAY;
+    }
+    assert.deepEqual(received.map(({ gateway }) => gateway), [undefined, 'my-gateway']);
+  });
+
   test('tries an overloaded model twice', async () => {
     answers = [{ status: 429, body: { errors: [{ code: 3040 }] } }, { status: 200, body: { choices: [{ message: { content: 'Hi' } }] } }];
     assert.equal((await createModel()(messages, [])).content, 'Hi');
     assert.equal(received.length, 2);
   });
 
-  for (const code of [3036, 4006]) {
+  for (const code of [2045, 3036, 4006]) {
     test(`knows when the free amount is gone, and does not ask the second model then (code ${code})`, async () => {
       answers = [{ status: 429, body: { errors: [{ code, message: 'You have used up your daily free allocation' }] } }];
       await assert.rejects(createModel()(messages, []), FreeUsageUsedUp);

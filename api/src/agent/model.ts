@@ -55,8 +55,8 @@ function countUnits(model: string, inputTokens: number, outputTokens: number): n
   return (inputTokens * input + outputTokens * output) / 1e6;
 }
 
-/** Cloudflare has used both codes. The text also contains a random id, so only this field counts. */
-const USED_UP = /"code":\s*(?:3036|4006)\b/;
+/** 3036 and 4006: the account has no units left. 2045: the spend limit of the gateway is reached. The text also contains random ids, so only this field counts. */
+const USED_UP = /"code":\s*(?:2045|3036|4006)\b/;
 // A brief has about 700. More than enough, because an answer that is cut off in the middle would be useless.
 const MAX_TOKENS = 3000;
 const TIMEOUT = 45 * 1000;
@@ -134,6 +134,8 @@ export function createModel(models = getModels(), patience = PATIENCE): AskModel
 async function askOne(model: string, messages: ChatMessage[], tools: ToolDefinition[], signal?: AbortSignal): Promise<ModelReply> {
   const body = JSON.stringify({ model, messages, tools, tool_choice: 'auto', temperature: 0.2, max_tokens: MAX_TOKENS, ...OPTIONS[model] });
   const token = process.env.CLOUDFLARE_API_TOKEN;
+  // An AI Gateway can stop everything at a spend limit, for all projects of the account together.
+  const gateway = process.env.CLOUDFLARE_GATEWAY;
 
   for (let attempt = 1; ; attempt++) {
     const timeout = AbortSignal.timeout(TIMEOUT);
@@ -141,7 +143,7 @@ async function askOne(model: string, messages: ChatMessage[], tools: ToolDefinit
     try {
       response = await fetch(`${getApiUrl()}/chat/completions`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', ...(token && { Authorization: `Bearer ${token}` }) },
+        headers: { 'Content-Type': 'application/json', ...(token && { Authorization: `Bearer ${token}` }), ...(gateway && { 'cf-aig-gateway-id': gateway }) },
         body,
         signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
       });
