@@ -148,7 +148,7 @@ describe('preparing', () => {
     }
   });
 
-  test('ends for everybody when the provider says that the free amount is gone', async () => {
+  test('ends for everybody for an hour when the provider says that the free amount is gone', async () => {
     await start({ replies: [new FreeUsageUsedUp('used up')] });
     const end = last(await readEvents(await prepare()));
     assert.ok(end?.type === 'used-up');
@@ -156,7 +156,10 @@ describe('preparing', () => {
     assert.deepEqual(await getStatus(), { available: false, left: 5 });
     assert.deepEqual((await readEvents(await prepare())).map(({ type }) => type), ['used-up']);
     assert.equal(api.countCalls(), 1);
-    api.clock.time = new Date('2026-12-28T00:00:01Z');
+    const refused = api.clock.time.getTime(), minute = 60_000;
+    api.clock.time = new Date(refused + 59 * minute);
+    assert.deepEqual(await getStatus(), { available: false, left: 5 });
+    api.clock.time = new Date(refused + 61 * minute);
     assert.deepEqual(await getStatus(), { available: true, left: 5 });
   });
 
