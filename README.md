@@ -62,7 +62,7 @@ To let the agent prepare visits, it needs an AI model. It runs on the free daily
 
 ## Put it online
 
-On Vercel, `vercel.json` runs both parts as one project: `/api` goes to the API, everything else to the website. The project needs `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN` and `MONGODB_URI` as environment variables. Pushing to `main` deploys it.
+On Vercel, `vercel.json` runs both parts as one project: `/api` goes to the API, everything else to the website. It also sends the security headers. If the page has to reach a new address, add it to the `Content-Security-Policy` there. The project needs `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN` and `MONGODB_URI` as environment variables. Pushing to `main` deploys it.
 
 ## Limits
 
